@@ -43,5 +43,15 @@ Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon
 Skills\                               skills (atualizar, consultar), agentes (chequers), scripts
 ```
 
-## Instalar no Cowork (opcional)
-Copiar as pastas `Skills\busca-imoveis-atualizar` e `Skills\busca-imoveis-consultar` como skills no Cowork. Lá, a de atualizar só avisa que a busca roda no Claude Code; a de consultar funciona normalmente lendo a pasta do projeto.
+## Rodar barato (modelo mais fraco) — decidido em 11/10/2026
+Toda a inteligência está nos scripts; o modelo só dispara `Skills\scripts\rodar-rodada.ps1`, espera, chama os dois chequers e cola a saída de `destaques.ps1`. Por isso a atualização pode rodar com um modelo barato:
+1. No Claude Code, antes de pedir a atualização, troque o modelo: `/model` e escolha Sonnet (ou Haiku para o mínimo de tokens). Os chequers herdam o modelo da sessão.
+2. Diga "atualizar a planilha de imóveis". Uns 20 a 25 minutos.
+3. Mudança de critério, de mapa ou conserto de script: volte ao modelo forte (Fable/Opus).
+Opção sem ninguém olhando (não configurada): agendar no Windows `claude -p "atualizar a planilha de imóveis" --model claude-haiku-4-5` a partir da raiz do workspace; pedir ao Claude Code para montar quando quiser.
+
+## Instalar no Cowork
+Os pacotes prontos estão em `Skills\para-cowork\` (`busca-imoveis-atualizar.skill` e `busca-imoveis-consultar.skill`; um `.skill` é um ZIP com o `SKILL.md` dentro). No Cowork: Configurações (ou o menu de skills) → Skills → adicionar/importar skill → escolher o arquivo `.skill`. Se o Cowork pedir o texto em vez do arquivo, cole o conteúdo do `SKILL.md`. Depois, abra uma sessão do Cowork com a pasta `D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra` selecionada.
+- `busca-imoveis-consultar` funciona por inteiro no Cowork (lê `_dados\base.csv` e a planilha).
+- `busca-imoveis-atualizar` no Cowork só explica que a busca precisa do PC (PowerShell, Excel e o `curl.exe` que passa pelo bloqueio dos sites) e manda usar o Claude Code. Não há como rodar os coletores dentro do Cowork.
+Quando uma skill for alterada aqui, gere o pacote de novo (`Compress-Archive` do `SKILL.md`, renomeando para `.skill`) e reimporte no Cowork: a fonte da verdade é sempre a pasta `Skills\`.

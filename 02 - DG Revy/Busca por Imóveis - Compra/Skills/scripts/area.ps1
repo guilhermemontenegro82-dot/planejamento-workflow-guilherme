@@ -673,9 +673,15 @@ function AreaDecidirPorCoordenada([double]$lat, [double]$lon, [string]$modo, $li
     if ($null -ne $listaRua) {
         if ($listaRua.situacao -eq 'incluida') { $sit = 'incluida' }
         elseif ($listaRua.situacao -eq 'pendente') { $sit = 'pendente' }
+        elseif ($listaRua.situacao -eq 'excluida') { $sit = 'excluida' }
         elseif ($listaRua.motivo -ne 'sem rua') { $sit = 'fora' }
     }
     $pol = $p.poligono
+    if ($sit -eq 'excluida') {
+        # via excluída por decisão do Guilherme (11/10/2026): N. S. de Copacabana e Francisco Sá ficam fora mesmo dentro do desenho
+        $nomeVia = if ($null -ne $listaRua.linha) { $listaRua.linha.rua } else { 'excluída' }
+        return @{ dentro_area = 'NAO'; motivo_area = "via excluída pelo Guilherme ($nomeVia)$(if ($p.dentro) { "; coordenada dentro de $pol" })"; poligono = ''; distancia = $p.distancia }
+    }
     $tipoCoord = if ($modo -eq 'exata') { 'coordenada' } else { 'coordenada aproximada' }
     $podeConfirmar = ($modo -ne 'exata' -and $p.distancia -le $lim.aproxFora)
     if ($sit -eq 'incluida') {
@@ -763,6 +769,7 @@ function Resolve-DentroArea {
     if ($ruaTxt -ne '') {
         if ($lista.situacao -eq 'incluida') { $saida.dentro_area = 'A CONFIRMAR'; $saida.motivo_area = 'rua na lista; sem coordenada'; $saida.poligono = $lista.poligono }
         elseif ($lista.situacao -eq 'pendente') { $saida.dentro_area = 'LIMITE'; $saida.motivo_area = "via pendente ($($lista.linha.rua)); sem coordenada"; $saida.poligono = $lista.poligono }
+        elseif ($lista.situacao -eq 'excluida') { $saida.dentro_area = 'NAO'; $saida.motivo_area = "via excluída pelo Guilherme ($($lista.linha.rua)); sem coordenada"; $saida.poligono = '' }
         else { $saida.dentro_area = 'NAO'; $saida.motivo_area = $lista.motivo; $saida.poligono = '' }
         if ($numTxt -ne '' -and $saida.dentro_area -ne 'NAO') { $saida.motivo_area += '; geocodificação falhou' }
         if ($numTxt -eq '' -and $lista.situacao -ne 'fora') { $saida.motivo_area = $saida.motivo_area -replace 'sem coordenada', 'nº oculto, sem coordenada' }

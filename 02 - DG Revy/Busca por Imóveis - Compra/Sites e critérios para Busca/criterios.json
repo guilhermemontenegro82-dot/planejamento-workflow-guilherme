@@ -1,7 +1,8 @@
 {
   "_descricao": "Critérios de busca definidos pelo Guilherme em 'Locais e critérios para pesquisa dos imóveis.docx' (11/10/2026). Editar aqui para mudar a busca; os scripts leem este arquivo.",
   "negocio": "VENDA",
-  "tipos_incluidos": ["Apartamento", "Kitnet/Studio"],
+  "tipos_incluidos": ["Apartamento", "Kitnet/Studio", "Cobertura", "Flat"],
+  "_tipos_nota": "Cobertura e Flat incluídos por decisão do Guilherme em 11/10/2026 (dentro das faixas de preço e área).",
   "uso": "RESIDENCIAL",
   "preco_min": 500000,
   "preco_max": 1100000,

@@ -1,115 +1,77 @@
 ---
 name: busca-imoveis-atualizar
-description: "Atualiza a planilha de apartamentos à venda em Ipanema e Leblon (DG Revy, compra para investimento): busca VivaReal/Zap, QuintoAndar e Chaves na Mão com os critérios do Guilherme (R$ 500 mil a 1,1 milhão, 35 a 70 m², dentro das áreas marcadas no mapa), acrescenta os anúncios novos, confere se os antigos continuam no ar e marca os removidos, com chequers independentes em cada etapa. Use sempre que o Guilherme pedir para 'atualizar a planilha de imóveis', 'rodar a busca de apartamentos', 'buscar imóveis', 'procurar apartamentos em Ipanema/Leblon', 'ver se tem imóvel novo', 'conferir se os imóveis ainda estão disponíveis' ou qualquer pedido de atualização da pesquisa de compra de imóveis."
+description: "Atualiza a planilha de apartamentos à venda em Ipanema e Leblon (DG Revy, compra para investimento): busca VivaReal/Zap, QuintoAndar e Chaves na Mão com os critérios do Guilherme (R$ 500 mil a 1,1 milhão, 35 a 70 m², dentro das áreas marcadas no mapa), acrescenta os anúncios novos, confere se os antigos continuam no ar e marca os removidos, com chequers independentes. Use sempre que o Guilherme pedir para 'atualizar a planilha de imóveis', 'rodar a busca de apartamentos', 'buscar imóveis', 'procurar apartamentos em Ipanema/Leblon', 'ver se tem imóvel novo', 'conferir se os imóveis ainda estão disponíveis' ou qualquer pedido de atualização da pesquisa de compra de imóveis."
 ---
 
 # Busca por Imóveis (Compra) — Atualizar a planilha
 
 Anuncie-se: `▶ busca-imoveis-atualizar — rodada <AAAA-MM-DD> iniciada`.
-
-Raiz: `D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra` (chame de `<raiz>`). Leia antes `CLAUDE.md` e `Skills\CONTRATO-DADOS.md` da raiz. Português do Brasil, respostas curtas, resultado primeiro.
+Raiz: `D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra` (abaixo, `<raiz>`). Português do Brasil, respostas curtas, resultado primeiro. Não leia os scripts inteiros: eles já estão prontos e testados; seu trabalho é disparar, esperar, conferir e prestar contas.
 
 ## Onde esta skill roda
-- **Claude Code no PC do Guilherme (Windows, PowerShell disponível): modo completo**, descrito abaixo. É o modo normal.
-- **Cowork (sem PowerShell no PC): não há como rodar a busca.** Diga em uma linha que a atualização roda no Claude Code, ofereça o que dá para fazer aqui (ler a planilha e responder perguntas: skill `busca-imoveis-consultar`) e pare. Nunca tente buscar os sites pelo navegador: é lento, o VivaReal/Zap bloqueia e o resultado não é confiável.
+- **Claude Code no PC do Guilherme (Windows, PowerShell e Excel instalados): modo completo**, abaixo. Qualquer modelo serve: os scripts fazem o trabalho pesado.
+- **Cowork (sem PowerShell no PC): não há como rodar a busca.** Diga em uma linha que a atualização roda no Claude Code (basta dizer lá "atualizar a planilha de imóveis"), ofereça o que dá para fazer aqui (ler a planilha e responder perguntas: skill `busca-imoveis-consultar`) e pare. Nunca tente buscar os sites pelo navegador.
 
 ## Regras invioláveis
-1. Tudo acontece dentro de `<raiz>`. Nada no OneDrive, nunca. Nada no diretório temporário da sessão.
+1. Tudo dentro de `<raiz>`. Nada no OneDrive, nunca. Nada no diretório temporário da sessão.
 2. A planilha modelo do Guilherme (`Planilha de Apartamentos Pesquisados\Planilha modelo para preenchimento.xlsx`) é intocável.
-3. Nenhuma linha da base é apagada. Imóvel que sumiu vira `REMOVIDO` com data; preço que mudou guarda o anterior. As colunas manuais `AVALIAÇÃO (SÓCIOS)` e `OBSERVAÇÕES` são dele e sobrevivem a toda regeneração.
-4. Só os scripts falam com os sites (`curl.exe`). Sem navegador, sem instalar nada.
-5. Etapa seguinte não começa sem o certificado `APROVADO` da anterior. Reprovou: corrige e reconfere (até 2 rodadas); persistindo, para e explica.
-6. Nunca declarar cobertura que não houve. Fonte que falhou é dita como falhou, e os anúncios dela na base **não** são marcados como removidos naquele dia.
-7. Zero perguntas de permissão. Pergunta só de conceito, e só se a resposta mudar o trabalho (ex.: ele pediu para mudar um critério e a instrução é ambígua).
+3. Nenhuma linha da base é apagada (`_dados\base.csv` é a fonte da verdade). Imóvel que sumiu vira `REMOVIDO` com data; preço que mudou guarda o anterior. As colunas manuais `AVALIAÇÃO (SÓCIOS)` e `OBSERVAÇÕES` são dele e sobrevivem à regeneração.
+4. Só os scripts falam com os sites. Sem navegador, sem instalar nada, sem reescrever script no meio da rodada.
+5. A rodada só é entregue com os dois chequers `APROVADO`. Reprovou: corrija, refaça e reconfira (até 2 rodadas); persistindo, entregue com o veredito em aberto e explique.
+6. Nunca declarar cobertura que não houve. Fonte que falhou é dita como falhou (o script já cuida de não marcar os anúncios dela como removidos).
+7. Zero perguntas de permissão. Pergunta de conceito só se a resposta mudar o trabalho.
 
-## Etapa 0 — Pré-voo
-1. `$hoje = (Get-Date -Format yyyy-MM-dd)`; `$dados = "<raiz>\_dados\$hoje"`; criar a pasta (se já existir, a rodada é refeita no mesmo dia: pode sobrescrever os arquivos de hoje).
-2. Conferir que existem: `Sites e critérios para Busca\criterios.json`, `Listagem das ruas\ruas.csv`, `Áreas de interesse\poligonos\ipanema.geojson` e `leblon.geojson`, e os scripts em `Skills\scripts\` (`coletar-vivareal.ps1`, `coletar-quintoandar.ps1`, `coletar-chavesnamao.ps1`, `consolidar.ps1`, `verificacoes.ps1`, `verificar-vivareal.ps1`, `verificar-quintoandar.ps1`, `verificar-chavesnamao.ps1`, `atualizar-base.ps1`, `gerar-planilha.ps1`, `area.ps1`).
-3. Se a planilha viva (`Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon.xlsx`) estiver aberta no Excel (`Get-Process EXCEL` + tentativa de abrir o arquivo para escrita falha), avise em uma linha e peça para fechar; enquanto isso, siga até a etapa 5 (a geração da planilha é a última).
-4. Diga ao Guilherme, em 2 linhas, o que vai acontecer e que ele pode continuar trabalhando.
+## Etapa 1 — Rodar a rodada inteira (um comando)
+Diga em 2 linhas o que vai acontecer (uns 20 minutos; ele pode continuar trabalhando) e rode **em segundo plano** (ferramenta PowerShell, `run_in_background: true`):
+```
+powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\rodar-rodada.ps1"
+```
+O script faz tudo: coleta nas 3 fontes em paralelo → consolidação (critérios, área, duplicatas) → `CERTIFICADO-COLETA.md` → disponibilidade dos anúncios antigos → base → planilha (com PNGs de conferência) → `CERTIFICADO-PLANILHA.md` → `rodada-resumo.json`, tudo em `<raiz>\_dados\<hoje>\`.
+Espere a notificação de término (não fique consultando). Depois leia `<raiz>\_dados\<hoje>\rodada-resumo.json` e as últimas 15 linhas de `rodada.log`. Código de saída:
+- `0`: tudo feito. Siga para a etapa 2.
+- `2`: feito, mas alguma fonte ficou indisponível ou parcial (`avisos` no JSON). Siga para a etapa 2 e cite isso na prestação de contas.
+- `3`: planilha não gerada porque está aberta no Excel. Peça para fechar, espere a resposta e rode `rodar-rodada.ps1 -SemColeta` (refaz só da consolidação em diante, sem buscar de novo).
+- `1`: parou. Leia `rodada.log` e o `console-<etapa>.txt` correspondente; se for coisa óbvia (pasta, arquivo), corrija e rode de novo (`-SemColeta` se a coleta tiver terminado); senão entregue o erro ao Guilherme com o trecho do log.
 
-## Etapa 1 — Coleta (os 3 coletores em paralelo)
-Rode os três em segundo plano (PowerShell, `run_in_background`), cada um com `-Saida "$dados"`:
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\coletar-vivareal.ps1" -Saida "<raiz>\_dados\<hoje>"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\coletar-quintoandar.ps1" -Saida "<raiz>\_dados\<hoje>"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\coletar-chavesnamao.ps1" -Saida "<raiz>\_dados\<hoje>"
-```
-Espere os três. Para cada um, leia o `.log` e o exit code: `0` = cobertura completa; `2` = parcial (o log diz o que faltou); outro = falhou. Anote por fonte: total declarado pelo site × linhas obtidas, tempo, erros. Fonte que falhou de vez (sem `bruto-<fonte>.csv`): registrar `FONTE INDISPONÍVEL` e seguir com as outras.
+## Etapa 2 — Chequers (em paralelo, contexto isolado)
+Lance os dois ao mesmo tempo com a ferramenta `Agent` (`subagent_type: general-purpose`, `run_in_background: true`), com estes prompts, trocando `<hoje>` e `n` (rodada do chequer, começa em 1):
 
-Depois, consolidar (área + duplicatas + reconferência dos critérios):
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\consolidar.ps1" -Pasta "<raiz>\_dados\<hoje>"
-```
-Saída: `coleta.csv`, `consolidar.log`, `consolidar-resumo.json`. Olhe o resumo: se `A CONFIRMAR` passar de 40 % das linhas, algo quebrou no módulo de área (geocodificação ou polígonos): investigue antes de seguir.
+Chequer da coleta:
+> Você é o agente descrito em `<raiz>\Skills\agentes\agente-chequer-coleta.md`. Leia esse arquivo inteiro e execute o papel dele à risca. Parâmetros: raiz `<raiz>`; pasta da rodada `<raiz>\_dados\<hoje>`; certificado `<raiz>\_dados\<hoje>\CERTIFICADO-COLETA.md`; rodada do chequer n. HTTP só pelo curl.exe do Windows. Não altere nada além do seu certificado e da sua pasta de trabalho. Responda com o veredito, as falhas (até 5 linhas) e o caminho do certificado.
 
-## Etapa 2 — Certificado de coleta + chequer
-Escreva `<dados>\CERTIFICADO-COLETA.md`:
-```
-CERTIFICADO DE COLETA — rodada <hoje>
-Fontes: VIVAREAL <exit> (<obtidos>/<declarado pelo site>) | QUINTOANDAR ... | CHAVESNAMAO ...
-Consolidado: <n> linhas aceitas | área: SIM <n> LIMITE <n> A CONFIRMAR <n> NAO <n> | duplicatas: <n> grupos
-Fontes indisponíveis: <lista ou nenhuma>
-Arquivos: coleta.csv (<n> linhas, <hash SHA256 curto>), bruto-*.csv, logs
-Premissas desta rodada: <lista ou nenhuma>
-```
-Depois invoque o chequer **em contexto isolado**: ferramenta `Agent` (`subagent_type: general-purpose`), com o prompt: *"Você é o agente descrito em `<raiz>\Skills\agentes\agente-chequer-coleta.md`. Leia esse arquivo inteiro e execute o papel dele à risca. Parâmetros: pasta da rodada `<dados>`; certificado `<dados>\CERTIFICADO-COLETA.md`; rodada do chequer n."* Ele grava `<dados>\CERTIFICADO-COLETA.certificado.md` com `VEREDITO: APROVADO|REPROVADO`.
-Leia o veredito. `REPROVADO`: corrija o que ele apontou (script, consolidação ou o próprio certificado), rode de novo o que precisar e chame o chequer de novo (rodada n+1), no máximo 2 vezes. Só siga com `APROVADO`.
+Chequer da planilha:
+> Você é o agente descrito em `<raiz>\Skills\agentes\agente-chequer-planilha.md`. Leia esse arquivo inteiro e execute o papel dele à risca. Parâmetros: raiz `<raiz>`; pasta da rodada `<raiz>\_dados\<hoje>`; certificado `<raiz>\_dados\<hoje>\CERTIFICADO-PLANILHA.md`; planilha `<raiz>\Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon.xlsx`; base `<raiz>\_dados\base.csv`; rodada do chequer n. Abra a planilha só para leitura via Excel COM e feche sem salvar. Não altere nada além do seu certificado e da sua pasta de trabalho. Responda com o veredito, as falhas (até 5 linhas) e o caminho do certificado.
 
-## Etapa 3 — Disponibilidade dos imóveis antigos
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\verificacoes.ps1" -Modo listar -Pasta "<raiz>\_dados\<hoje>"
-```
-Gera `a-verificar-<fonte>.csv` com as chaves da base que não apareceram hoje (na primeira rodada não há base: pule para a etapa 4). Para cada fonte **que coletou com sucesso** (exit 0 ou 2) e tem arquivo a verificar:
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\verificar-vivareal.ps1"    -Chaves "<dados>\a-verificar-vivareal.csv"    -Saida "<dados>"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\verificar-quintoandar.ps1" -Chaves "<dados>\a-verificar-quintoandar.csv" -Saida "<dados>"
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\verificar-chavesnamao.ps1" -Chaves "<dados>\a-verificar-chavesnamao.csv" -Saida "<dados>"
-```
-(podem rodar em paralelo). Fonte que falhou na coleta: **não verificar** (os anúncios dela ficam como estavam). Depois:
-```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\verificacoes.ps1" -Modo juntar -Pasta "<raiz>\_dados\<hoje>"
-```
-Saída `verificacao.csv` (`ATIVO` = ainda no ar mas fora da busca; `INATIVO`/`NAO_ENCONTRADO` = vira REMOVIDO; `ERRO` = fica como estava).
+Espere os dois. Os certificados ficam em `<raiz>\_dados\<hoje>\CERTIFICADO-COLETA.certificado.md` e `CERTIFICADO-PLANILHA.certificado.md` (`VEREDITO: APROVADO | REPROVADO`).
+Se um reprovar: leia as falhas. Falha de dado/formatação da planilha ou da base → rode `rodar-rodada.ps1 -SemColeta` e chame o chequer de novo (n+1). Falha de cobertura de uma fonte → rode `rodar-rodada.ps1` completo. Falha que exija mudar script ou regra → pare e leve ao Guilherme com o trecho do certificado (não reescreva regra de negócio por conta própria).
 
-## Etapa 4 — Atualizar a base
+## Etapa 3 — Fechamento
+1. Git, da raiz do workspace `D:\12- Claude - works`:
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\atualizar-base.ps1" -Pasta "<raiz>\_dados\<hoje>" -Rodada <hoje>
+git add -- ".gitignore" "02 - DG Revy/Busca por Imóveis - Compra"
+git commit -m "Busca Imóveis: rodada <hoje> — <n> novos, <n> removidos, <n> preços alterados"
+git push
 ```
-Saída: `<raiz>\_dados\base.csv` (fonte da verdade; a anterior vai para `<dados>\base-anterior.csv`), `resumo-rodada.json` (novos, reativados, removidos, preço alterado, fora dos critérios, não verificados) e `atualizar-base.log`. Leia o resumo.
-
-## Etapa 5 — Planilha
-Se a planilha estiver aberta no Excel, peça para fechar e espere (é a única pausa possível). Depois:
+(o `.gitignore` já deixa de fora xlsx, JSONs de página e CSVs brutos).
+2. Texto da prestação de contas: rode e cole a saída, completando os vereditos dos chequers:
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\gerar-planilha.ps1" -Base "<raiz>\_dados\base.csv" -Saida "<raiz>\Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon.xlsx" -Rodada <hoje> -ResumoRodada "<dados>\resumo-rodada.json"
+powershell -NoProfile -ExecutionPolicy Bypass -File "<raiz>\Skills\scripts\destaques.ps1" -Rodada <hoje>
 ```
-Acrescente `-Png "<dados>\png"` para exportar as imagens de conferência. O script lê as colunas manuais da planilha anterior (backup em `manuais-backup-<data>.csv` ao lado do xlsx), regenera as abas `IMÓVEIS`, `RESUMO`, `HISTÓRICO RODADAS` ("Histórico" sozinho é nome reservado no Excel pt-BR) e `CRITÉRIOS`, e grava `gerar-planilha.log` ao lado do xlsx. Olhe os PNGs (Read): coluna estreita, texto cortado, número como texto.
-
-## Etapa 6 — Certificado da planilha + chequer
-Escreva `<dados>\CERTIFICADO-PLANILHA.md` (rodada, caminho do xlsx, linhas por aba, contagens do resumo-rodada.json, hash curto do xlsx e do base.csv, backup das colunas manuais). Invoque o chequer isolado (`Agent`, general-purpose): *"Você é o agente descrito em `<raiz>\Skills\agentes\agente-chequer-planilha.md`. Leia esse arquivo inteiro e execute o papel dele à risca. Parâmetros: pasta da rodada `<dados>`; certificado `<dados>\CERTIFICADO-PLANILHA.md`; planilha `<caminho do xlsx>`; rodada do chequer n."* Mesma regra: só fecha com `APROVADO` (até 2 correções).
-
-## Etapa 7 — Fechamento
-1. `git add` dos arquivos de texto do projeto (skills, scripts, CSVs de dados, certificados, logs; **não** xlsx) e `git commit -m "Busca Imóveis: rodada <hoje> — <n> novos, <n> removidos, <n> preços alterados"`; `git push` se houver remoto. Siga o `.gitignore` do workspace.
-2. Prestação de contas no chat, neste formato, curto:
+Acrescente ao fim:
 ```
-✔ Planilha atualizada — rodada <hoje>
-<caminho do xlsx>
-
-Coleta: VivaReal/Zap <n> · QuintoAndar <n> · Chaves na Mão <n>  (dentro da área: <n>; limite/a confirmar: <n>)
-Base: <total> anúncios, <ativos> ativos
-Novos: <n>   Removidos: <n>   Preço alterado: <n> (<n> caíram)   Reativados: <n>
-Destaques novos (menor R$/m²): 1) <bairro, endereço, área, preço, R$/m², link>  2) ...  3) ...
-Pendências: <A CONFIRMAR n — por quê> · <fonte indisponível> · <nenhuma>
 Chequers: coleta APROVADO (rodada n) · planilha APROVADO (rodada n)
-Etapas: 0 ✔ 1 ✔ 2 ✔ 3 ✔/pulada (1ª rodada) 4 ✔ 5 ✔ 6 ✔ 7 ✔
+Etapas: rodada ✔ (exit 0/2/3) · chequers ✔ · commit ✔
+Pendências: <avisos do rodada-resumo.json, fonte indisponível, A CONFIRMAR em excesso, ou "nenhuma">
 ```
-Toda etapa aparece na lista como feita, pulada (com motivo) ou falhou. Nunca omitir.
+Toda etapa aparece como feita, pulada (com motivo) ou falhou. Nunca omitir.
 
-## Quando algo dá errado
-- Site fora do ar / Cloudflare barrando o `curl.exe`: registre no certificado como fonte indisponível, siga com as outras, e diga na prestação de contas. Não insista mais do que as 3 tentativas do script.
-- `A CONFIRMAR` em excesso: abra `consolidar.log`; se a geocodificação (Nominatim) falhou, rode `area.ps1 -Teste`; se os polígonos sumiram, pare e avise.
-- Excel preso (processo EXCEL.EXE órfão): `Stop-Process -Name EXCEL` só se não houver janela do Excel aberta pelo Guilherme (`MainWindowTitle` vazio).
-- Mudança de critério pedida por ele (preço, área, ruas, mapa): edite `criterios.json` / `ruas.csv` / polígonos **e registre no CLAUDE.md da raiz** (seção "Premissas e decisões"), depois rode a atualização normalmente.
+## Se ele pedir para mudar um critério
+Preço, área ou tipos: editar `<raiz>\Sites e critérios para Busca\criterios.json`. Ruas: `<raiz>\Listagem das ruas\ruas.csv` (coluna `situacao`: `incluída` | `excluída`). Mapa (polígonos): pedir ao Claude Code com o modelo forte, porque exige refazer `Áreas de interesse\poligonos\*.geojson`. Registrar a mudança em `<raiz>\CLAUDE.md` (seção "Premissas e decisões", com data) e rodar a atualização normalmente.
+
+## Se precisar rodar por partes (só quando o rodar-rodada.ps1 não resolver)
+Todos em `<raiz>\Skills\scripts\`, nesta ordem, com `<dados>` = `<raiz>\_dados\<hoje>`:
+`coletar-vivareal.ps1 -Saida <dados>` · `coletar-quintoandar.ps1 -Saida <dados>` · `coletar-chavesnamao.ps1 -Saida <dados>` (podem rodar em paralelo) → `consolidar.ps1 -Pasta <dados>` → `verificacoes.ps1 -Modo listar -Pasta <dados>` → `verificar-<fonte>.ps1 -Chaves <dados>\a-verificar-<fonte>.csv -Saida <dados>` (só fontes que coletaram) → `verificacoes.ps1 -Modo juntar -Pasta <dados>` → `atualizar-base.ps1 -Pasta <dados> -Rodada <hoje>` → `gerar-planilha.ps1 -Base <raiz>\_dados\base.csv -Saida "<xlsx>" -Rodada <hoje> -ResumoRodada <dados>\resumo-rodada.json -Png <dados>\png`. Os certificados têm o formato dos gerados pelo `rodar-rodada.ps1` (contagens + hash SHA256 curto dos arquivos).
 
 ## Log de mudanças
-- 11/10/2026 — v1, escrita no Claude Code a partir dos documentos do Guilherme (critérios, ruas, planilha modelo, mapas) e das decisões dele: motor no Claude Code; área = polígono + ruas; removidos ficam na linha, marcados; uma linha por anúncio com marcação de duplicata.
+- 11/10/2026 — v1: escrita a partir dos documentos e decisões do Guilherme (motor no Claude Code; polígono + ruas; removidos ficam na linha; uma linha por anúncio com duplicata).
+- 11/10/2026 — v2: rodada inteira num comando (`rodar-rodada.ps1`) para rodar com modelo mais barato; chequers em paralelo; `destaques.ps1` para a prestação de contas; decisões dele após a 1ª rodada (N. S. de Copacabana e Francisco Sá fora; coberturas e flats entram; IPTU anual ÷ 12).

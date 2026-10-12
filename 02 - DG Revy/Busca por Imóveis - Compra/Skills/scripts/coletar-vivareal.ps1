@@ -248,7 +248,9 @@ function Extrair-Listings($Obj) {
 # ----------------------------------------------------------------------------------------------
 # unitTypes/unitTypesV3/unitSubTypes precisam vir juntos para o filtro de tipo valer (testado 11/10/2026).
 # KITNET é aceito na lista, mas devolve 0 nos três bairros: kitnets/studios aparecem como APARTMENT.
-$tiposApi = 'APARTMENT,KITNET'
+# PENTHOUSE e FLAT entram desde 11/10/2026 (decisão do Guilherme: coberturas e flats dentro das faixas entram).
+# PENTHOUSE devolve 0 (as coberturas vêm como APARTMENT, classificadas por unitSubTypes/título); FLAT trouxe 27 em Ipanema.
+$tiposApi = 'APARTMENT,KITNET,PENTHOUSE,FLAT'
 # categoryPage=RESULT só no modo -DedupApi (ver cabeçalho). No padrão a busca vem sem ele: todos os anúncios, ids estáveis.
 $catPage = ''; if ($DedupApi) { $catPage = 'categoryPage=RESULT&' }
 $script:QueryBase = ('addressState={0}&addressCity={1}&addressZone={2}&addressType=neighborhood&business=SALE&{6}listingType=USED&usableAreasMin={3}&usableAreasMax={4}&unitTypes={5}&unitTypesV3={5}&unitSubTypes=UnitSubType_NONE,DUPLEX,LOFT,STUDIO,TRIPLEX&usageTypes=RESIDENTIAL&sort=createdAt%20ASC' -f `

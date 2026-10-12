@@ -1,0 +1,11 @@
+﻿=== rodar-rodada.ps1 — rodada 2026-10-11 — 11/10/2026 21:59 ===
+21:59:47  raiz: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra
+21:59:47  [0-pre-voo] OK pasta D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-11
+21:59:48  [1-coleta] PULADA -SemColeta: brutos existentes reaproveitados
+22:03:33  [2-consolidar] OK aceitos 6046 | SIM 803 LIMITE 40 A CONFIRMAR 39 NAO 5164 | planilha 882
+22:03:34  [3-certificado-coleta] OK CERTIFICADO-COLETA.md
+22:03:34  [4-disponibilidade] PULADA primeira rodada (não existe base.csv)
+22:03:38  [5-base] OK base 882 linhas, 882 ativas | novos 882 | removidos 0 | preço alterado 0 | reativados 0 | fora dos critérios 0 | não verificados 0
+22:04:29  [6-planilha] OK D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon.xlsx
+22:04:29  [7-certificado-planilha] OK CERTIFICADO-PLANILHA.md
+22:04:29  === fim: exit 0 em 4.7 min — rodada-resumo.json gravado ===

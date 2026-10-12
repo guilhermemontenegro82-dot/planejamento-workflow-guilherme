@@ -2,32 +2,32 @@
     "rodada":  "2026-10-11",
     "fontes":  {
                    "CHAVESNAMAO":  {
-                                       "brutos":  581,
-                                       "fora_criterios":  18,
+                                       "brutos":  582,
+                                       "fora_criterios":  0,
                                        "duplicados_chave":  0,
-                                       "aceitos":  563
+                                       "aceitos":  582
                                    },
                    "QUINTOANDAR":  {
                                        "brutos":  101,
-                                       "fora_criterios":  6,
+                                       "fora_criterios":  0,
                                        "duplicados_chave":  0,
-                                       "aceitos":  95
+                                       "aceitos":  101
                                    },
                    "VIVAREAL":  {
-                                    "brutos":  5177,
-                                    "fora_criterios":  9,
+                                    "brutos":  5363,
+                                    "fora_criterios":  0,
                                     "duplicados_chave":  0,
-                                    "aceitos":  5168
+                                    "aceitos":  5363
                                 }
                },
-    "total_aceitos":  5826,
+    "total_aceitos":  6046,
     "area":  {
-                 "SIM":  787,
-                 "LIMITE":  169,
-                 "A CONFIRMAR":  65,
-                 "NAO":  4805
+                 "SIM":  803,
+                 "LIMITE":  40,
+                 "A CONFIRMAR":  39,
+                 "NAO":  5164
              },
-    "para_planilha":  1021,
-    "grupos_duplicata":  83,
-    "gerado_em":  "2026-10-11 21:01"
+    "para_planilha":  882,
+    "grupos_duplicata":  73,
+    "gerado_em":  "2026-10-11 22:03"
 }

@@ -21,4 +21,4 @@ Rua Barata Ribeiro;630;Copacabana;-22.9721578;-43.1903672;NAO;geocode interpolad
 Rua Almirante Saddock de Sá;216;Ipanema;-22.9804816;-43.2032917;NAO;geocode rua [consulta]: nº OSM mais próximo: 266
 Rua Barão da Torre;300;Ipanema;-22.9831096;-43.2031176;SIM|LIMITE;geocode interpolado [consulta]: interpolado pelos nºs OSM 32-632 (15 pontos, mesma paridade, R2 0.83)
 Rua Humberto de Campos;100;Leblon;-22.9813458;-43.2169875;SIM|LIMITE;geocode interpolado [consulta]: interpolado pelos nºs OSM 97-802 (9 pontos, todos os números, R2 0.99)
-Rua Francisco Sá;30;Copacabana;-22.9829166;-43.1912042;LIMITE;geocode interpolado [consulta]: interpolado pelos nºs OSM 17-90 (3 pontos, todos os números, R2 1)
+Rua Francisco Sá;30;Copacabana;-22.9829166;-43.1912042;NAO;geocode interpolado [consulta]: interpolado pelos nºs OSM 17-90 (3 pontos, todos os números, R2 1)
