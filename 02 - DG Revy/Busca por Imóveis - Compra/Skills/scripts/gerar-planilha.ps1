@@ -226,6 +226,12 @@ try {
     foreach ($s in $wbAnt.Worksheets) { if ($s.Name -eq 'IMÓVEIS') { $wsAnt = $s } }
     if ($null -ne $wsAnt) {
       $hdr = Ler2D $wsAnt.Range('A4:BZ4')
+      # limites digitados na caixa de filtro (linha 1) sobrevivem à regeneração
+      $filtroAnt = @('', '', '', '', '', '')
+      try {
+        $lin1 = Ler2D $wsAnt.Range('A1:T1')
+        if ("$($lin1[1, 8])".Trim().StartsWith('FILTRO')) { $pos = @(10, 12, 14, 16, 18, 20); for ($k = 0; $k -lt 6; $k++) { $filtroAnt[$k] = "$($lin1[1, $pos[$k]])" } }
+      } catch { Escrever-Log "AVISO: não li a caixa de filtro da planilha anterior ($($_.Exception.Message))." }
       $iChave = 0; $iAval = 0; $iObs = 0
       for ($j = 1; $j -le $hdr.GetUpperBound(1); $j++) {
         $nome = "$($hdr[1, $j])".Trim()
@@ -395,6 +401,10 @@ try {
     @{ n = 'CONDOMÍNIO (R$/mês)';              w = 13; f = 'R$';   a = 'r' },
     @{ n = 'IPTU (R$/mês)';                    w = 11; f = 'R$';   a = 'r' },
     @{ n = 'CUSTO MENSAL';                     w = 12; f = 'R$';   a = 'r' },
+    @{ n = 'FAIXA R$/M²';                      w = 16; f = '@';    a = 'l' },
+    @{ n = 'FAIXA PREÇO';                      w = 17; f = '@';    a = 'l' },
+    @{ n = 'FAIXA ÁREA';                       w = 15; f = '@';    a = 'l' },
+    @{ n = 'FILTRO';                           w = 8;  f = 'num';  a = 'c' },   # formato Geral: fórmula precisa ser avaliada (com '@' vira texto)
     @{ n = 'QUARTOS';                          w = 9;  f = 'int';  a = 'c' },
     @{ n = 'BANHEIROS';                        w = 11; f = 'int';  a = 'c' },
     @{ n = 'VAGAS';                            w = 7;  f = 'int';  a = 'c' },
@@ -416,7 +426,29 @@ try {
     @{ n = 'DESCRIÇÃO (resumo)';               w = 70; f = '@';    a = 'l' }
   )
   $NC = $COLS.Count; $ultColI = ColLetra $NC
-  $iPRECO = 9; $iAREA = 10; $iM2 = 11; $iCOND = 12; $iIPTU = 13; $iCUSTO = 14; $iLINK = 30; $iZAP = 31
+  # FAIXA R$/M² = 15, FAIXA PREÇO = 16, FAIXA ÁREA = 17, FILTRO = 18 (pedido do Guilherme em 11/10/2026: agrupar por faixas)
+  $iPRECO = 9; $iAREA = 10; $iM2 = 11; $iCOND = 12; $iIPTU = 13; $iCUSTO = 14; $iFILTRO = 18; $iLINK = 34; $iZAP = 35
+  # faixas: limite inferior inclusivo, superior exclusivo (a última inclui o teto); prefixo numérico para o filtro ordenar
+  function Num($x) { if ($null -eq $x) { return $false }; if ($x -is [double] -or $x -is [int] -or $x -is [decimal]) { return $true }; $v = 0.0; return [double]::TryParse("$x", [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$v) }
+  function FaixaM2($preco, $area) {
+    if (-not (Num $preco) -or -not (Num $area) -or [double]$area -le 0) { return '' }
+    $v = [double]$preco / [double]$area
+    if ($v -lt 10000) { return '1 · até 10 mil/m²' }; if ($v -lt 12000) { return '2 · 10 a 12 mil/m²' }; if ($v -lt 14000) { return '3 · 12 a 14 mil/m²' }
+    if ($v -lt 16000) { return '4 · 14 a 16 mil/m²' }; if ($v -lt 18000) { return '5 · 16 a 18 mil/m²' }; if ($v -lt 20000) { return '6 · 18 a 20 mil/m²' }
+    if ($v -lt 25000) { return '7 · 20 a 25 mil/m²' }; return '8 · acima de 25 mil/m²'
+  }
+  function FaixaPreco($preco) {
+    if (-not (Num $preco)) { return '' }; $v = [double]$preco
+    if ($v -lt 500000 -or $v -gt 1100000) { return '7 · fora de 500 mil a 1,1 mi' }
+    if ($v -lt 600000) { return '1 · 500 a 600 mil' }; if ($v -lt 700000) { return '2 · 600 a 700 mil' }; if ($v -lt 800000) { return '3 · 700 a 800 mil' }
+    if ($v -lt 900000) { return '4 · 800 a 900 mil' }; if ($v -lt 1000000) { return '5 · 900 mil a 1 mi' }; return '6 · 1 a 1,1 mi'
+  }
+  function FaixaArea($area) {
+    if (-not (Num $area)) { return '' }; $v = [double]$area
+    if ($v -lt 35 -or $v -gt 70) { return '7 · fora de 35 a 70 m²' }
+    if ($v -lt 40) { return '1 · 35 a 40 m²' }; if ($v -lt 45) { return '2 · 40 a 45 m²' }; if ($v -lt 50) { return '3 · 45 a 50 m²' }
+    if ($v -lt 55) { return '4 · 50 a 55 m²' }; if ($v -lt 60) { return '5 · 55 a 60 m²' }; return '6 · 60 a 70 m²'
+  }
   $cPRECO = ColLetra $iPRECO; $cAREA = ColLetra $iAREA; $cCOND = ColLetra $iCOND; $cIPTU = ColLetra $iIPTU
   # conferência com as colunas do modelo (nomes dele preservados como prefixo)
   if ($cabMod.Count -gt 0) {
@@ -440,6 +472,18 @@ try {
   $c = $wsI.Range('M3:N3'); $c.Merge(); SetV $c 'preço subiu'; $c.Font.Color = (Cor 192 0 0); $c.Font.Bold = $true; $c.HorizontalAlignment = -4108
   $c = $wsI.Range('O3:R3'); $c.Merge(); SetV $c 'FORA DOS CRITÉRIOS'; $c.Interior.Color = (Cor 252 228 214); $c.Font.Color = (Cor 132 60 12); $c.HorizontalAlignment = -4108
   $wsI.Rows.Item(1).RowHeight = 22
+
+  # caixa de filtro por faixas (linha 1, H..T): o Guilherme digita os limites; a coluna FILTRO marca ✓ nas linhas que cabem
+  if (-not (Test-Path variable:filtroAnt)) { $filtroAnt = @('', '', '', '', '', '') }
+  $c = $wsI.Range('H1'); SetV $c 'FILTRO ▸'; $c.Font.Bold = $true; $c.Font.Color = (Cor 31 56 100); $c.HorizontalAlignment = -4152
+  $rotulos = @{ 'I1' = 'R$/m² de'; 'K1' = 'até'; 'M1' = 'preço de'; 'O1' = 'até'; 'Q1' = 'área de'; 'S1' = 'até' }
+  foreach ($k in $rotulos.Keys) { $c = $wsI.Range($k); SetV $c $rotulos[$k]; $c.Font.Color = (Cor 89 89 89); $c.HorizontalAlignment = -4152 }
+  $entradas = @('J1', 'L1', 'N1', 'P1', 'R1', 'T1'); $fmtEntrada = @('"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '0', '0')
+  for ($k = 0; $k -lt 6; $k++) {
+    $c = $wsI.Range($entradas[$k]); $c.NumberFormatLocal = $fmtEntrada[$k]; $c.Interior.Color = (Cor 255 255 204); $c.Borders.LineStyle = 1; $c.Borders.Color = (Cor 191 191 191); $c.HorizontalAlignment = -4108
+    if (Num $filtroAnt[$k]) { SetV $c ([double]$filtroAnt[$k]) }
+  }
+  $c = $wsI.Range('U1'); SetV $c '← digite os limites (vazio = sem limite) e filtre a coluna FILTRO por ✓'; $c.Font.Italic = $true; $c.Font.Color = (Cor 89 89 89)
 
   # cabeçalho (linha 4)
   $hdr = Novo2D 1 $NC; for ($j = 0; $j -lt $NC; $j++) { $hdr[0, $j] = $COLS[$j].n }
@@ -480,23 +524,27 @@ try {
       $dados[$i, 9]  = $it.AreaUtil
       $dados[$i, 11] = $it.Cond
       $dados[$i, 12] = $it.Iptu
-      $dados[$i, 14] = $it.Quartos
-      $dados[$i, 15] = $it.Banheiros
-      $dados[$i, 16] = $it.Vagas
-      $dados[$i, 17] = $it.Andar
-      $dados[$i, 18] = $it.Destaques
-      $dados[$i, 19] = $it.Anunciante
-      $dados[$i, 20] = OA $it.DataAnuncio
-      $dados[$i, 21] = OA $it.Primeira
-      $dados[$i, 22] = OA $it.Ultima
-      $dados[$i, 23] = $it.PrecoAnt
-      $dados[$i, 24] = OA $it.PrecoAltEm
-      $dados[$i, 25] = OA $it.RemovidoEm
-      $dados[$i, 26] = $it.DupTexto
-      $dados[$i, 27] = $it.Avaliacao
-      $dados[$i, 28] = $it.Observacoes
-      $dados[$i, 31] = $it.Chave
-      $dados[$i, 32] = $it.Descricao
+      $dados[$i, 14] = FaixaM2 $it.Preco $it.AreaUtil
+      $dados[$i, 15] = FaixaPreco $it.Preco
+      $dados[$i, 16] = FaixaArea $it.AreaUtil
+      # 17 = FILTRO (fórmula, entra depois)
+      $dados[$i, 18] = $it.Quartos
+      $dados[$i, 19] = $it.Banheiros
+      $dados[$i, 20] = $it.Vagas
+      $dados[$i, 21] = $it.Andar
+      $dados[$i, 22] = $it.Destaques
+      $dados[$i, 23] = $it.Anunciante
+      $dados[$i, 24] = OA $it.DataAnuncio
+      $dados[$i, 25] = OA $it.Primeira
+      $dados[$i, 26] = OA $it.Ultima
+      $dados[$i, 27] = $it.PrecoAnt
+      $dados[$i, 28] = OA $it.PrecoAltEm
+      $dados[$i, 29] = OA $it.RemovidoEm
+      $dados[$i, 30] = $it.DupTexto
+      $dados[$i, 31] = $it.Avaliacao
+      $dados[$i, 32] = $it.Observacoes
+      $dados[$i, 35] = $it.Chave
+      $dados[$i, 36] = $it.Descricao
     }
     for ($i = 0; $i -lt $n; $i++) { for ($j = 0; $j -lt $NC; $j++) { $dados[$i, $j] = (Bruto $dados[$i, $j]) } }
     $rd = $wsI.Range("A${L1}:${ultColI}${L2}"); SetV $rd $dados
@@ -505,6 +553,9 @@ try {
     $cM2 = ColLetra $iM2; $cCUSTO = ColLetra $iCUSTO
     SetF $wsI.Range("${cM2}${L1}:${cM2}${L2}") "=IF(AND(ISNUMBER(${cPRECO}${L1}),ISNUMBER(${cAREA}${L1}),${cAREA}${L1}>0),${cPRECO}${L1}/${cAREA}${L1},"""")"
     SetF $wsI.Range("${cCUSTO}${L1}:${cCUSTO}${L2}") "=IF(COUNT(${cCOND}${L1}:${cIPTU}${L1})=0,"""",SUM(${cCOND}${L1}:${cIPTU}${L1}))"
+    # FILTRO: "✓" quando a linha cabe nos limites digitados na linha 1 (J1/L1 = R$/m², N1/P1 = preço, R1/T1 = área; vazio = sem limite)
+    $cFILTRO = ColLetra $iFILTRO
+    SetF $wsI.Range("${cFILTRO}${L1}:${cFILTRO}${L2}") ("=IF(AND(ISNUMBER({0}{3}),ISNUMBER({1}{3}),ISNUMBER({2}{3}),OR(`$J`$1="""",{2}{3}>=`$J`$1),OR(`$L`$1="""",{2}{3}<=`$L`$1),OR(`$N`$1="""",{0}{3}>=`$N`$1),OR(`$P`$1="""",{0}{3}<=`$P`$1),OR(`$R`$1="""",{1}{3}>=`$R`$1),OR(`$T`$1="""",{1}{3}<=`$T`$1)),""✓"","""")" -f $cPRECO, $cAREA, $cM2, $L1)
     # links clicáveis (=HYPERLINK com texto curto "site › código")
     $fl = Novo2D $n 1; $fz = Novo2D $n 1
     for ($i = 0; $i -lt $n; $i++) {
