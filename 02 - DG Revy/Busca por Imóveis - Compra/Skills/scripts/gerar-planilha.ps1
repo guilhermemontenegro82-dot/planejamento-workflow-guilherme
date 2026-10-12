@@ -227,10 +227,10 @@ try {
     if ($null -ne $wsAnt) {
       $hdr = Ler2D $wsAnt.Range('A4:BZ4')
       # limites digitados na caixa de filtro (linha 1) sobrevivem à regeneração
-      $filtroAnt = @('', '', '', '', '', '')
+      $filtroAnt = @('', '', '', '', '', '', '')
       try {
-        $lin1 = Ler2D $wsAnt.Range('A1:T1')
-        if ("$($lin1[1, 8])".Trim().StartsWith('FILTRO')) { $pos = @(10, 12, 14, 16, 18, 20); for ($k = 0; $k -lt 6; $k++) { $filtroAnt[$k] = "$($lin1[1, $pos[$k]])" } }
+        $lin1 = Ler2D $wsAnt.Range('A1:W1')
+        if ("$($lin1[1, 8])".Trim().StartsWith('FILTRO')) { $pos = @(10, 12, 14, 16, 18, 20, 23); for ($k = 0; $k -lt 7; $k++) { $filtroAnt[$k] = "$($lin1[1, $pos[$k]])" } }
       } catch { Escrever-Log "AVISO: não li a caixa de filtro da planilha anterior ($($_.Exception.Message))." }
       $iChave = 0; $iAval = 0; $iObs = 0
       for ($j = 1; $j -le $hdr.GetUpperBound(1); $j++) {
@@ -347,7 +347,7 @@ try {
     [pscustomobject]@{
       Chave = $chave; Fonte = $fonte; Codigo = "$($r.codigo)".Trim(); Status = $status; Novo = $novo
       StatusExib = $(if ($novo) { 'NOVO' } else { $status })
-      Area = "$($r.dentro_area)".Trim().ToUpper(); Local = $local; Bairro = $bairro; Endereco = $end; Cep = "$($r.cep)".Trim()
+      Area = "$($r.dentro_area)".Trim().ToUpper(); Local = $local; Bairro = $bairro; Endereco = $end; Rua = $rua; Cep = "$($r.cep)".Trim()
       Tipo = "$($r.tipo)".Trim(); Preco = $preco; AreaUtil = $area; M2 = $m2
       Cond = ToNum $r.condominio_mes; Iptu = ToNum $r.iptu_mes
       Quartos = ToNum $r.quartos; Banheiros = ToNum $r.banheiros; Vagas = ToNum $r.vagas; Andar = "$($r.andar)".Trim()
@@ -393,6 +393,7 @@ try {
     @{ n = 'LOCAL PESQUISA';                   w = 14; f = '@';    a = 'l' },
     @{ n = 'BAIRRO';                           w = 20; f = '@';    a = 'l' },
     @{ n = 'ENDEREÇO DO IMÓVEL';               w = 34; f = '@';    a = 'l' },
+    @{ n = 'RUA';                              w = 28; f = '@';    a = 'l' },
     @{ n = 'CEP';                              w = 10; f = '@';    a = 'c' },
     @{ n = 'TIPO';                             w = 13; f = '@';    a = 'l' },
     @{ n = 'PREÇO';                            w = 13; f = 'R$';   a = 'r' },
@@ -427,7 +428,8 @@ try {
   )
   $NC = $COLS.Count; $ultColI = ColLetra $NC
   # FAIXA R$/M² = 15, FAIXA PREÇO = 16, FAIXA ÁREA = 17, FILTRO = 18 (pedido do Guilherme em 11/10/2026: agrupar por faixas)
-  $iPRECO = 9; $iAREA = 10; $iM2 = 11; $iCOND = 12; $iIPTU = 13; $iCUSTO = 14; $iFILTRO = 18; $iLINK = 34; $iZAP = 35
+  # RUA = 7 (só o logradouro, para filtrar pelo menu da coluna; pedido de 11/10/2026); daí em diante tudo desloca 1
+  $iRUA = 7; $iPRECO = 10; $iAREA = 11; $iM2 = 12; $iCOND = 13; $iIPTU = 14; $iCUSTO = 15; $iFILTRO = 19; $iLINK = 35; $iZAP = 36
   # faixas: limite inferior inclusivo, superior exclusivo (a última inclui o teto); prefixo numérico para o filtro ordenar
   function Num($x) { if ($null -eq $x) { return $false }; if ($x -is [double] -or $x -is [int] -or $x -is [decimal]) { return $true }; $v = 0.0; return [double]::TryParse("$x", [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$v) }
   function FaixaM2($preco, $area) {
@@ -474,16 +476,17 @@ try {
   $wsI.Rows.Item(1).RowHeight = 22
 
   # caixa de filtro por faixas (linha 1, H..T): o Guilherme digita os limites; a coluna FILTRO marca ✓ nas linhas que cabem
-  if (-not (Test-Path variable:filtroAnt)) { $filtroAnt = @('', '', '', '', '', '') }
+  if (-not (Test-Path variable:filtroAnt)) { $filtroAnt = @('', '', '', '', '', '', '') }
   $c = $wsI.Range('H1'); SetV $c 'FILTRO ▸'; $c.Font.Bold = $true; $c.Font.Color = (Cor 31 56 100); $c.HorizontalAlignment = -4152
-  $rotulos = @{ 'I1' = 'R$/m² de'; 'K1' = 'até'; 'M1' = 'preço de'; 'O1' = 'até'; 'Q1' = 'área de'; 'S1' = 'até' }
+  $rotulos = @{ 'I1' = 'R$/m² de'; 'K1' = 'até'; 'M1' = 'preço de'; 'O1' = 'até'; 'Q1' = 'área de'; 'S1' = 'até'; 'V1' = 'rua contém' }
   foreach ($k in $rotulos.Keys) { $c = $wsI.Range($k); SetV $c $rotulos[$k]; $c.Font.Color = (Cor 89 89 89); $c.HorizontalAlignment = -4152 }
-  $entradas = @('J1', 'L1', 'N1', 'P1', 'R1', 'T1'); $fmtEntrada = @('"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '0', '0')
-  for ($k = 0; $k -lt 6; $k++) {
+  $entradas = @('J1', 'L1', 'N1', 'P1', 'R1', 'T1', 'W1'); $fmtEntrada = @('"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '"R$" #.##0', '0', '0', '@')
+  for ($k = 0; $k -lt 7; $k++) {
     $c = $wsI.Range($entradas[$k]); $c.NumberFormatLocal = $fmtEntrada[$k]; $c.Interior.Color = (Cor 255 255 204); $c.Borders.LineStyle = 1; $c.Borders.Color = (Cor 191 191 191); $c.HorizontalAlignment = -4108
-    if (Num $filtroAnt[$k]) { SetV $c ([double]$filtroAnt[$k]) }
+    if ($k -lt 6) { if (Num $filtroAnt[$k]) { SetV $c ([double]$filtroAnt[$k]) } }
+    elseif (-not (Vazio $filtroAnt[$k])) { SetV $c ([string]$filtroAnt[$k]) }
   }
-  $c = $wsI.Range('U1'); SetV $c '← digite os limites (vazio = sem limite) e filtre a coluna FILTRO por ✓'; $c.Font.Italic = $true; $c.Font.Color = (Cor 89 89 89)
+  $c = $wsI.Range('X1'); SetV $c '← digite os limites (vazio = sem limite) e filtre a coluna FILTRO por ✓'; $c.Font.Italic = $true; $c.Font.Color = (Cor 89 89 89)
 
   # cabeçalho (linha 4)
   $hdr = Novo2D 1 $NC; for ($j = 0; $j -lt $NC; $j++) { $hdr[0, $j] = $COLS[$j].n }
@@ -518,33 +521,34 @@ try {
       $dados[$i, 3]  = $it.Local
       $dados[$i, 4]  = $it.Bairro
       $dados[$i, 5]  = $it.Endereco
-      $dados[$i, 6]  = $it.Cep
-      $dados[$i, 7]  = $it.Tipo
-      $dados[$i, 8]  = $it.Preco
-      $dados[$i, 9]  = $it.AreaUtil
-      $dados[$i, 11] = $it.Cond
-      $dados[$i, 12] = $it.Iptu
-      $dados[$i, 14] = FaixaM2 $it.Preco $it.AreaUtil
-      $dados[$i, 15] = FaixaPreco $it.Preco
-      $dados[$i, 16] = FaixaArea $it.AreaUtil
-      # 17 = FILTRO (fórmula, entra depois)
-      $dados[$i, 18] = $it.Quartos
-      $dados[$i, 19] = $it.Banheiros
-      $dados[$i, 20] = $it.Vagas
-      $dados[$i, 21] = $it.Andar
-      $dados[$i, 22] = $it.Destaques
-      $dados[$i, 23] = $it.Anunciante
-      $dados[$i, 24] = OA $it.DataAnuncio
-      $dados[$i, 25] = OA $it.Primeira
-      $dados[$i, 26] = OA $it.Ultima
-      $dados[$i, 27] = $it.PrecoAnt
-      $dados[$i, 28] = OA $it.PrecoAltEm
-      $dados[$i, 29] = OA $it.RemovidoEm
-      $dados[$i, 30] = $it.DupTexto
-      $dados[$i, 31] = $it.Avaliacao
-      $dados[$i, 32] = $it.Observacoes
-      $dados[$i, 35] = $it.Chave
-      $dados[$i, 36] = $it.Descricao
+      $dados[$i, 6]  = $it.Rua
+      $dados[$i, 7]  = $it.Cep
+      $dados[$i, 8]  = $it.Tipo
+      $dados[$i, 9]  = $it.Preco
+      $dados[$i, 10] = $it.AreaUtil
+      $dados[$i, 12] = $it.Cond
+      $dados[$i, 13] = $it.Iptu
+      $dados[$i, 15] = FaixaM2 $it.Preco $it.AreaUtil
+      $dados[$i, 16] = FaixaPreco $it.Preco
+      $dados[$i, 17] = FaixaArea $it.AreaUtil
+      # 18 = FILTRO (fórmula, entra depois)
+      $dados[$i, 19] = $it.Quartos
+      $dados[$i, 20] = $it.Banheiros
+      $dados[$i, 21] = $it.Vagas
+      $dados[$i, 22] = $it.Andar
+      $dados[$i, 23] = $it.Destaques
+      $dados[$i, 24] = $it.Anunciante
+      $dados[$i, 25] = OA $it.DataAnuncio
+      $dados[$i, 26] = OA $it.Primeira
+      $dados[$i, 27] = OA $it.Ultima
+      $dados[$i, 28] = $it.PrecoAnt
+      $dados[$i, 29] = OA $it.PrecoAltEm
+      $dados[$i, 30] = OA $it.RemovidoEm
+      $dados[$i, 31] = $it.DupTexto
+      $dados[$i, 32] = $it.Avaliacao
+      $dados[$i, 33] = $it.Observacoes
+      $dados[$i, 36] = $it.Chave
+      $dados[$i, 37] = $it.Descricao
     }
     for ($i = 0; $i -lt $n; $i++) { for ($j = 0; $j -lt $NC; $j++) { $dados[$i, $j] = (Bruto $dados[$i, $j]) } }
     $rd = $wsI.Range("A${L1}:${ultColI}${L2}"); SetV $rd $dados
@@ -554,8 +558,9 @@ try {
     SetF $wsI.Range("${cM2}${L1}:${cM2}${L2}") "=IF(AND(ISNUMBER(${cPRECO}${L1}),ISNUMBER(${cAREA}${L1}),${cAREA}${L1}>0),${cPRECO}${L1}/${cAREA}${L1},"""")"
     SetF $wsI.Range("${cCUSTO}${L1}:${cCUSTO}${L2}") "=IF(COUNT(${cCOND}${L1}:${cIPTU}${L1})=0,"""",SUM(${cCOND}${L1}:${cIPTU}${L1}))"
     # FILTRO: "✓" quando a linha cabe nos limites digitados na linha 1 (J1/L1 = R$/m², N1/P1 = preço, R1/T1 = área; vazio = sem limite)
-    $cFILTRO = ColLetra $iFILTRO
-    SetF $wsI.Range("${cFILTRO}${L1}:${cFILTRO}${L2}") ("=IF(AND(ISNUMBER({0}{3}),ISNUMBER({1}{3}),ISNUMBER({2}{3}),OR(`$J`$1="""",{2}{3}>=`$J`$1),OR(`$L`$1="""",{2}{3}<=`$L`$1),OR(`$N`$1="""",{0}{3}>=`$N`$1),OR(`$P`$1="""",{0}{3}<=`$P`$1),OR(`$R`$1="""",{1}{3}>=`$R`$1),OR(`$T`$1="""",{1}{3}<=`$T`$1)),""✓"","""")" -f $cPRECO, $cAREA, $cM2, $L1)
+    $cFILTRO = ColLetra $iFILTRO; $cRUA = ColLetra $iRUA
+    # W1 = "rua contém" (texto; SEARCH não diferencia maiúsculas, mas diferencia acento: "Barao" não acha "Barão")
+    SetF $wsI.Range("${cFILTRO}${L1}:${cFILTRO}${L2}") ("=IF(AND(ISNUMBER({0}{3}),ISNUMBER({1}{3}),ISNUMBER({2}{3}),OR(`$J`$1="""",{2}{3}>=`$J`$1),OR(`$L`$1="""",{2}{3}<=`$L`$1),OR(`$N`$1="""",{0}{3}>=`$N`$1),OR(`$P`$1="""",{0}{3}<=`$P`$1),OR(`$R`$1="""",{1}{3}>=`$R`$1),OR(`$T`$1="""",{1}{3}<=`$T`$1),OR(`$W`$1="""",ISNUMBER(SEARCH(`$W`$1,{4}{3})))),""✓"","""")" -f $cPRECO, $cAREA, $cM2, $L1, $cRUA)
     # links clicáveis (=HYPERLINK com texto curto "site › código")
     $fl = Novo2D $n 1; $fz = Novo2D $n 1
     for ($i = 0; $i -lt $n; $i++) {

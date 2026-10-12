@@ -32,7 +32,8 @@ Tempo esperado: alguns minutos (a coleta é a parte lenta; páginas de anúncio 
 - `VALOR/M²` e `CUSTO MENSAL` (condomínio + IPTU) são fórmulas. IPTU sempre em R$/mês.
 - **Agrupar por faixas (pedido de 11/10/2026), de dois jeitos:**
   1. Colunas `FAIXA R$/M²`, `FAIXA PREÇO` e `FAIXA ÁREA` já trazem cada imóvel classificado em faixas fixas (ex.: `2 · 10 a 12 mil/m²`, `3 · 700 a 800 mil`, `3 · 45 a 50 m²`). Basta abrir o filtro da coluna e marcar as faixas que quiser.
-  2. Faixa livre: na linha 1 (caixa `FILTRO ▸`), digite os limites que quiser (R$/m² de … até …, preço de … até …, área de … até …; vazio = sem limite). A coluna `FILTRO` marca `✓` em quem cabe em todos os limites; filtre essa coluna por `✓`. Os limites digitados sobrevivem à próxima atualização.
+  2. Faixa livre: na linha 1 (caixa `FILTRO ▸`), digite os limites que quiser (R$/m² de … até …, preço de … até …, área de … até …, rua contém …; vazio = sem limite). A coluna `FILTRO` marca `✓` em quem cabe em todos os limites; filtre essa coluna por `✓`. Os limites digitados sobrevivem à próxima atualização.
+  3. Por rua, sem o número: coluna `RUA` (ao lado do endereço) traz só o logradouro; abra o filtro da coluna e marque as ruas. Ou digite parte do nome em "rua contém" na caixa da linha 1 (com acento, como no site: "Barão da Torre").
 - `POSSÍVEL DUPLICATA`: anúncios com o mesmo código `D001`, `D002`… parecem ser o mesmo imóvel em sites/imobiliárias diferentes.
 - `LOCAL PESQUISA` = VivaReal/Zap (os dois portais compartilham o mesmo banco; o link principal é do VivaReal e `LINK ZAP` o do Zap), QuintoAndar ou Chaves na Mão.
 - Aba `RESUMO`: contagens por bairro e fonte, novos/removidos/preços da rodada, R$/m² por bairro, 10 menores R$/m². Aba `HISTÓRICO RODADAS`: uma linha por rodada. Aba `CRITÉRIOS`: os parâmetros em vigor e as ruas.
