@@ -1,0 +1,5 @@
+﻿2026-10-14 16:26:18  ▶ atualizar-base.ps1 — rodada 2026-10-14
+2026-10-14 16:26:19  coleta.csv: 6011 linhas
+2026-10-14 16:26:19  base.csv anterior: 882 linhas (backup em D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-14\base-anterior.csv)
+2026-10-14 16:26:19  verificacao.csv: 86 chaves verificadas
+2026-10-14 16:26:22  base.csv: 952 linhas, 866 ativas | novos 70 | reativados 0 | removidos 83 | preço alterado 8 | fora dos critérios 3 | não verificados 0

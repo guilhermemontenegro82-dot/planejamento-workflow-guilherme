@@ -1,0 +1,21 @@
+﻿=== rodar-rodada.ps1 — rodada 2026-10-14 — 14/10/2026 16:07 ===
+16:07:09  raiz: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra
+16:07:09  [0-pre-voo] OK pasta D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-14
+16:07:10  coleta VIVAREAL iniciada (pid 23632)
+16:07:10  coleta QUINTOANDAR iniciada (pid 24048)
+16:07:10  coleta CHAVESNAMAO iniciada (pid 22664)
+16:21:34  coleta VIVAREAL: exit 0, 5358 linhas
+16:21:34  coleta QUINTOANDAR: exit 0, 100 linhas
+16:21:34  coleta CHAVESNAMAO: exit 0, 553 linhas
+16:21:34  [1-coleta] OK VIVAREAL=0/5358 QUINTOANDAR=0/100 CHAVESNAMAO=0/553
+16:25:07  [2-consolidar] OK aceitos 6011 | SIM 785 LIMITE 42 A CONFIRMAR 39 NAO 5145 | planilha 866
+16:25:09  [3-certificado-coleta] OK CERTIFICADO-COLETA.md
+16:25:11  verificação VIVAREAL iniciada (72 chaves)
+16:25:11  verificação CHAVESNAMAO iniciada (14 chaves)
+16:26:16  verificação VIVAREAL: exit 0
+16:26:16  verificação CHAVESNAMAO: exit 0
+16:26:17  [4-disponibilidade] OK 86 chaves verificadas
+16:26:22  [5-base] OK base 952 linhas, 866 ativas | novos 70 | removidos 83 | preço alterado 8 | reativados 0 | fora dos critérios 3 | não verificados 0
+16:26:56  [6-planilha] OK D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\Planilha de Apartamentos Pesquisados\Apartamentos Pesquisados - Ipanema e Leblon.xlsx
+16:26:56  [7-certificado-planilha] OK CERTIFICADO-PLANILHA.md
+16:26:56  === fim: exit 0 em 19.8 min — rodada-resumo.json gravado ===

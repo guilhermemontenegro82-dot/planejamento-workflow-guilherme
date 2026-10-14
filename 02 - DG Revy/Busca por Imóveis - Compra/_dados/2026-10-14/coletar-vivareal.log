@@ -1,0 +1,73 @@
+﻿2026-10-14 16:07:10 === coletar-vivareal.ps1 ===
+2026-10-14 16:07:10 Saida: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-14
+2026-10-14 16:07:10 Criterios: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\Sites e critérios para Busca\criterios.json
+2026-10-14 16:07:10 Criterios: preco R$ 500.000-1.100.000, area 35-70 m2, bairros: Ipanema, Leblon, Copacabana
+2026-10-14 16:07:10 Modo: padrao sem categoryPage (uma linha por anuncio, ids estaveis; links por lote de ids)
+2026-10-14 16:07:10 --- 1) Busca por bairro ---
+2026-10-14 16:07:12   [Ipanema] faixa R$ 500.000-1.100.000: totalCount 489
+2026-10-14 16:07:28     obtidos 490 (486 novos) de totalCount 489 em 17 pagina(s)
+2026-10-14 16:07:28   [Ipanema] anuncios unicos acumulados nesta busca: 486
+2026-10-14 16:07:29   [Leblon] faixa R$ 500.000-1.100.000: totalCount 182
+2026-10-14 16:07:36     obtidos 182 (182 novos) de totalCount 182 em 7 pagina(s)
+2026-10-14 16:07:36   [Leblon] anuncios unicos acumulados nesta busca: 182
+2026-10-14 16:07:37   [Copacabana] faixa R$ 500.000-1.100.000: totalCount 4690
+2026-10-14 16:07:37     acima de 900: fatiando pelas 4 faixas de preco do criterios.json
+2026-10-14 16:07:38   [Copacabana] faixa R$ 500.000-650.000: totalCount 1051
+2026-10-14 16:07:38     acima de 900: dividindo ao meio em 500000-575000 e 575001-650000
+2026-10-14 16:07:38   [Copacabana] faixa R$ 500.000-575.000: totalCount 293
+2026-10-14 16:07:49     obtidos 293 (293 novos) de totalCount 293 em 10 pagina(s)
+2026-10-14 16:07:49   [Copacabana] faixa R$ 575.001-650.000: totalCount 758
+2026-10-14 16:08:15     obtidos 758 (758 novos) de totalCount 758 em 26 pagina(s)
+2026-10-14 16:08:16   [Copacabana] faixa R$ 650.001-800.000: totalCount 1793
+2026-10-14 16:08:16     acima de 900: dividindo ao meio em 650001-725000 e 725001-800000
+2026-10-14 16:08:18   [Copacabana] faixa R$ 650.001-725.000: totalCount 781
+2026-10-14 16:08:45     obtidos 781 (781 novos) de totalCount 781 em 27 pagina(s)
+2026-10-14 16:08:46   [Copacabana] faixa R$ 725.001-800.000: totalCount 1012
+2026-10-14 16:08:46     acima de 900: dividindo ao meio em 725001-762500 e 762501-800000
+2026-10-14 16:08:47   [Copacabana] faixa R$ 725.001-762.500: totalCount 464
+2026-10-14 16:09:02     obtidos 464 (464 novos) de totalCount 464 em 16 pagina(s)
+2026-10-14 16:09:03   [Copacabana] faixa R$ 762.501-800.000: totalCount 548
+2026-10-14 16:09:23     obtidos 548 (548 novos) de totalCount 548 em 19 pagina(s)
+2026-10-14 16:09:24   [Copacabana] faixa R$ 800.001-950.000: totalCount 1265
+2026-10-14 16:09:24     acima de 900: dividindo ao meio em 800001-875000 e 875001-950000
+2026-10-14 16:09:25   [Copacabana] faixa R$ 800.001-875.000: totalCount 599
+2026-10-14 16:09:44     obtidos 599 (599 novos) de totalCount 599 em 20 pagina(s)
+2026-10-14 16:09:44   [Copacabana] faixa R$ 875.001-950.000: totalCount 666
+2026-10-14 16:10:09     obtidos 666 (666 novos) de totalCount 666 em 23 pagina(s)
+2026-10-14 16:10:10   [Copacabana] faixa R$ 950.001-1.100.000: totalCount 581
+2026-10-14 16:10:31     obtidos 581 (581 novos) de totalCount 581 em 20 pagina(s)
+2026-10-14 16:10:31   [Copacabana] anuncios unicos acumulados nesta busca: 4690
+2026-10-14 16:10:31 Busca concluida: 5358 anuncios unicos, 0 links Zap, 200,6 s
+2026-10-14 16:10:31 --- 2) Detalhe por lote de ids ---
+2026-10-14 16:13:31 Detalhe concluido: 179 lotes, 5358 anuncios com detalhe, 380,8 s
+2026-10-14 16:13:31 --- 2b) Links por lote de ids (VivaReal e Zap) ---
+2026-10-14 16:16:40     lote de links 96 (vivareal): pediu 30 ids, recebeu 29 links
+2026-10-14 16:16:41     lote de links 96 (zap): pediu 30 ids, recebeu 29 links
+2026-10-14 16:19:26 Links concluidos: 179 lotes, 5357 links VivaReal, 5357 links Zap, 735,6 s
+2026-10-14 16:19:26 --- 3) Normalizacao ---
+2026-10-14 16:21:33 --- Resumo ---
+2026-10-14 16:21:33   Ipanema     R$    500000-  1100000: totalCount   489 | obtidos   490 | novos   486 | paginas  17
+2026-10-14 16:21:33   Leblon      R$    500000-  1100000: totalCount   182 | obtidos   182 | novos   182 | paginas   7
+2026-10-14 16:21:33   Copacabana  R$    500000-   575000: totalCount   293 | obtidos   293 | novos   293 | paginas  10
+2026-10-14 16:21:33   Copacabana  R$    575001-   650000: totalCount   758 | obtidos   758 | novos   758 | paginas  26
+2026-10-14 16:21:33   Copacabana  R$    650001-   725000: totalCount   781 | obtidos   781 | novos   781 | paginas  27
+2026-10-14 16:21:33   Copacabana  R$    725001-   762500: totalCount   464 | obtidos   464 | novos   464 | paginas  16
+2026-10-14 16:21:33   Copacabana  R$    762501-   800000: totalCount   548 | obtidos   548 | novos   548 | paginas  19
+2026-10-14 16:21:33   Copacabana  R$    800001-   875000: totalCount   599 | obtidos   599 | novos   599 | paginas  20
+2026-10-14 16:21:33   Copacabana  R$    875001-   950000: totalCount   666 | obtidos   666 | novos   666 | paginas  23
+2026-10-14 16:21:33   Copacabana  R$    950001-  1100000: totalCount   581 | obtidos   581 | novos   581 | paginas  20
+2026-10-14 16:21:33   linhas no CSV com bairro_site = Copacabana: 4690
+2026-10-14 16:21:33   linhas no CSV com bairro_site = Ipanema: 486
+2026-10-14 16:21:33   linhas no CSV com bairro_site = Leblon: 182
+2026-10-14 16:21:33   anuncios unicos obtidos na busca de Ipanema: 486
+2026-10-14 16:21:33   anuncios unicos obtidos na busca de Leblon: 182
+2026-10-14 16:21:33   anuncios unicos obtidos na busca de Copacabana: 4690
+2026-10-14 16:21:33   anuncios unicos: 5358 | descartados fora dos criterios: 0 | linhas gravadas: 5358
+2026-10-14 16:21:33   coordenada exata 3689 | aproximada 1669 | nenhuma 0
+2026-10-14 16:21:33   sem numero 1678 | sem rua 26 | sem link 1 | sem link Zap 1 | sem detalhe 0 | sem atualizado_em 0
+2026-10-14 16:21:33   IPTU (limite mensal 700): anual (rótulo do site)=942 | mensal (rótulo do site)=2814 | rótulo anual -> mensal pelo valor=926 | rótulo mensal -> anual pelo valor=67 | sem período -> anual=62 | sem período -> mensal=130 | vazio=417
+2026-10-14 16:21:33   tipo: Apartamento=5015, Cobertura=32, Flat=160, Kitnet/Studio=151
+2026-10-14 16:21:33   tipo_anunciante: Imobiliária=5346, Particular=12
+2026-10-14 16:21:33   chamadas HTTP: 737 | respostas reaproveitadas do disco: 0 | baixado: 46,2 MB | tempo total: 863,4 s
+2026-10-14 16:21:33   CSV: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-14\bruto-vivareal.csv
+2026-10-14 16:21:33 Cobertura completa. exit 0
