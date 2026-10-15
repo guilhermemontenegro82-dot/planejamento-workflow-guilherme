@@ -27,6 +27,11 @@ _trabalho/                     testes, rascunhos, relatórios de construção
 
 ## Critérios (de `Sites e critérios para Busca/criterios.json`)
 Apartamento residencial à venda (inclui kitnet/studio, sinalizado em `tipo`), **preço R$ 500.000 a R$ 1.100.000** e **área útil 35 a 70 m²** (limites inclusivos), em Ipanema e Leblon conforme os polígonos (o de Ipanema avança sobre Arpoador/Copacabana). Os coletores aplicam preço/área/tipo nos filtros do site **e** reconferem localmente; a decisão de área (polígono + ruas) é do consolidador.
+**Condomínio mínimo R$ 1.100/mês** (`condominio_min`, decisão do Guilherme em 15/10/2026): só o consolidador aplica (os sites não filtram por condomínio). Condomínio informado (> R$ 1) e abaixo do mínimo → fora dos critérios; não informado (vazio, 0 ou R$ 1) **não** é eliminado. `condominio_min` = 0 ou ausente desliga a regra.
+Ruas excluídas por ele (`situacao = excluída` em `ruas.csv`): Francisco Sá e final da N. S. de Copacabana (11/10/2026); Gomes Carneiro, Bartolomeu Mitre e Tubira (15/10/2026). O módulo de área devolve `NAO` nelas mesmo dentro do desenho.
+
+## Fora dos critérios vistos hoje — `_dados/<data>/fora-criterios.csv`
+Gravado pelo consolidador (desde 15/10/2026): anúncios que vieram no bruto de hoje com `status_site` ATIVO (ou vazio) mas caíram em preço, área, tipo ou condomínio. Colunas: `chave;fonte;motivo;preco;area_util;condominio_mes`. Serve para (a) `verificacoes.ps1 -Modo listar` não mandar verificar o que o bruto já provou estar no ar e (b) `atualizar-base.ps1` marcar essas chaves `FORA DOS CRITÉRIOS` direto, atualizando preço (com histórico), área e condomínio. Arquivo ausente = nenhum caso.
 
 ## Arquivo bruto de cada coletor — `_dados/<data>/bruto-<fonte>.csv`
 Uma linha por anúncio. Colunas, nesta ordem e com estes nomes exatos:
@@ -78,7 +83,7 @@ Regras de área (ordem; versão 2 de 11/10/2026, depois da primeira coleta real 
 Só `SIM`, `LIMITE` e `A CONFIRMAR` vão para a planilha; `NAO` fica no CSV para auditoria.
 
 ## Base — `_dados/base.csv` (fonte da verdade entre rodadas)
-Colunas do consolidado + `status` (`ATIVO`, `REMOVIDO`, `FORA DOS CRITÉRIOS`), `primeira_captura` (data), `ultima_verificacao` (data), `removido_em` (data ou vazio), `preco_anterior`, `preco_alterado_em`, `historico_precos` (`2026-10-11:980000 | 2026-10-25:950000`), `avaliacao_socios`, `observacoes` (estas duas são do Guilherme: lidas de volta da planilha antes de regenerar e preservadas pela `chave`).
+Colunas do consolidado + `status` (`ATIVO`, `REMOVIDO`, `FORA DOS CRITÉRIOS` = continua no ar mas saiu da busca: preço, área, tipo, condomínio ou endereço fora da área), `primeira_captura` (data), `ultima_verificacao` (data), `removido_em` (data ou vazio), `preco_anterior`, `preco_alterado_em`, `historico_precos` (`2026-10-11:980000 | 2026-10-25:950000`), `avaliacao_socios`, `observacoes` (estas duas são do Guilherme: lidas de volta da planilha antes de regenerar e preservadas pela `chave`).
 
 ## Verificação de disponibilidade — `_dados/<data>/verificacao.csv`
 Para cada `chave` da base que **não** apareceu na coleta do dia: `chave;status_site;preco_atual;verificado_em;evidencia`. `status_site`: `ATIVO` (ainda no ar; saiu da busca por mudar de preço/área/filtro), `INATIVO` (site diz suspenso/vendido/inativo), `NAO_ENCONTRADO` (404 / sem resultado), `ERRO` (não deu para verificar; **não** marcar como removido). Fontes: VivaReal `listings?id=<id>` → `status`; QuintoAndar página `/imovel/<id>/comprar` → `status` publicado/suspenso ou 404; Chaves na Mão página do anúncio → `active` ou redirecionamento/404.

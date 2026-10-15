@@ -66,7 +66,7 @@ Pendências: <avisos do rodada-resumo.json, fonte indisponível, A CONFIRMAR em 
 Toda etapa aparece como feita, pulada (com motivo) ou falhou. Nunca omitir.
 
 ## Se ele pedir para mudar um critério
-Preço, área ou tipos: editar `<raiz>\Sites e critérios para Busca\criterios.json`. Ruas: `<raiz>\Listagem das ruas\ruas.csv` (coluna `situacao`: `incluída` | `excluída`). Mapa (polígonos): pedir ao Claude Code com o modelo forte, porque exige refazer `Áreas de interesse\poligonos\*.geojson`. Registrar a mudança em `<raiz>\CLAUDE.md` (seção "Premissas e decisões", com data) e rodar a atualização normalmente.
+Preço, área, tipos ou condomínio mínimo (`condominio_min`, R$/mês; 0 desliga): editar `<raiz>\Sites e critérios para Busca\criterios.json`. Ruas: `<raiz>\Listagem das ruas\ruas.csv` (coluna `situacao`: `incluída` | `excluída`). Mapa (polígonos): pedir ao Claude Code com o modelo forte, porque exige refazer `Áreas de interesse\poligonos\*.geojson`. Registrar a mudança em `<raiz>\CLAUDE.md` (seção "Premissas e decisões", com data) e rodar a atualização normalmente.
 
 ## Se precisar rodar por partes (só quando o rodar-rodada.ps1 não resolver)
 Todos em `<raiz>\Skills\scripts\`, nesta ordem, com `<dados>` = `<raiz>\_dados\<hoje>`:

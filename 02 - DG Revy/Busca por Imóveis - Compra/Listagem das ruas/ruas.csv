@@ -31,7 +31,7 @@ Rua Vinícius de Moraes;Ipanema;Ipanema;22411-010;;;incluída;
 Rua Farme de Amoedo;Ipanema;Ipanema;22420-020;;;incluída;
 Rua Teixeira de Melo;Ipanema;Ipanema;22410-010;;;incluída;
 Rua Jangadeiros;Ipanema;Ipanema;22420-010;;;incluída;
-Rua Gomes Carneiro;Ipanema;Copacabana;22071-110;;;incluída;
+Rua Gomes Carneiro;Ipanema;Copacabana;22071-110;;;excluída;fora da área por decisão do Guilherme em 15/10/2026
 Rua Joaquim Nabuco;Ipanema;Copacabana;22080-030;até 125/126;;incluída;
 Rua Joaquim Nabuco;Ipanema;Copacabana;22080-060;127/128 ao fim;;incluída;
 Rua Raul Pompéia;Ipanema;Copacabana;22080-001;1 ao fim;ímpar;incluída;trecho do Arpoador
@@ -54,10 +54,11 @@ Avenida Ataulfo de Paiva;Leblon;Leblon;22440-032;até 745;ímpar;incluída;
 Avenida Ataulfo de Paiva;Leblon;Leblon;22440-033;até 764;par;incluída;
 Avenida Ataulfo de Paiva;Leblon;Leblon;22440-034;747 ao fim;ímpar;incluída;
 Avenida Ataulfo de Paiva;Leblon;Leblon;22440-035;766 ao fim;par;incluída;
-Avenida Bartolomeu Mitre;Leblon;Leblon;22431-001;até 495;ímpar;incluída;
-Avenida Bartolomeu Mitre;Leblon;Leblon;22431-002;até 494;par;incluída;
-Avenida Bartolomeu Mitre;Leblon;Leblon;22431-003;497 a 1111;ímpar;incluída;
-Avenida Bartolomeu Mitre;Leblon;Leblon;22431-004;496 a 1110;par;incluída;
+Avenida Bartolomeu Mitre;Leblon;Leblon;22431-001;até 495;ímpar;excluída;fora da área por decisão do Guilherme em 15/10/2026
+Avenida Bartolomeu Mitre;Leblon;Leblon;22431-002;até 494;par;excluída;fora da área por decisão do Guilherme em 15/10/2026
+Avenida Bartolomeu Mitre;Leblon;Leblon;22431-003;497 a 1111;ímpar;excluída;fora da área por decisão do Guilherme em 15/10/2026
+Avenida Bartolomeu Mitre;Leblon;Leblon;22431-004;496 a 1110;par;excluída;fora da área por decisão do Guilherme em 15/10/2026
+Rua Tubira;Leblon;Leblon;22430-160;;;excluída;fora da área por decisão do Guilherme em 15/10/2026 (não estava na lista; incluída só para ficar registrada como excluída)
 Avenida Afrânio de Melo Franco;Leblon;Leblon;22430-060;;;incluída;
 Avenida Borges de Medeiros;Leblon;Leblon;22430-041;até 1111;ímpar;incluída;junto ao limite leste do polígono
 Avenida Borges de Medeiros;Leblon;Leblon;22430-042;até 1098;par;incluída;junto ao limite leste do polígono

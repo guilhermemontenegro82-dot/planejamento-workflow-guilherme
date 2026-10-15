@@ -52,6 +52,14 @@ if (Test-Path $Verificacao) {
     Log "verificacao.csv: $($verifDic.Count) chaves verificadas"
 } else { Log "sem verificacao.csv (nada a verificar ou etapa pulada)" }
 
+# ---- vistos no site hoje, mas fora dos critérios (fora-criterios.csv do consolidador) ----
+$foraDic = @{}
+$arqFora = Join-Path $Pasta 'fora-criterios.csv'
+if (Test-Path $arqFora) {
+    foreach ($f in @(Import-Csv -Path $arqFora -Delimiter ';' -Encoding UTF8)) { if ($f.chave) { $foraDic[[string]$f.chave] = $f } }
+    Log "fora-criterios.csv: $($foraDic.Count) chaves no ar hoje, fora dos critérios"
+}
+
 $novos = New-Object System.Collections.Generic.List[string]
 $reativados = New-Object System.Collections.Generic.List[string]
 $precoAlterado = New-Object System.Collections.Generic.List[string]
@@ -97,6 +105,20 @@ foreach ($c in $colRows) {
 foreach ($ch in @($ordemBase)) {
     if ($vistosHoje.ContainsKey($ch)) { continue }
     $b = $baseDic[$ch]
+    if ($foraDic.ContainsKey($ch)) {
+        # o bruto de hoje prova que está no ar; saiu da busca por preço, área, tipo ou condomínio
+        $f = $foraDic[$ch]; $b.ultima_verificacao = $Rodada
+        $pa = ToNum ([string]$f.preco); $pb = ToNum $b.preco
+        if ($null -ne $pa -and $null -ne $pb -and [math]::Abs($pa - $pb) -ge 1) {
+            $b.preco_anterior = FmtNum $pb; $b.preco = FmtNum $pa; $b.preco_alterado_em = $Rodada
+            $b.historico_precos = (@($b.historico_precos, "${Rodada}:$(FmtNum $pa)") | Where-Object { $_ -ne '' }) -join ' | '
+            $precoAlterado.Add("$ch $(FmtNum $pb) -> $(FmtNum $pa) (fora da busca)")
+        }
+        if ([string]$f.area_util -ne '') { $b.area_util = [string]$f.area_util }
+        if ([string]$f.condominio_mes -ne '') { $b.condominio_mes = [string]$f.condominio_mes }
+        if ($b.status -ne 'REMOVIDO') { $b.status = 'FORA DOS CRITÉRIOS'; $foraCriterios.Add("$ch ainda no ar, mas $($f.motivo)") }
+        continue
+    }
     if ($verifDic.ContainsKey($ch)) {
         $v = $verifDic[$ch]; $st = ([string]$v.status_site).Trim().ToUpperInvariant()
         $b.ultima_verificacao = $Rodada

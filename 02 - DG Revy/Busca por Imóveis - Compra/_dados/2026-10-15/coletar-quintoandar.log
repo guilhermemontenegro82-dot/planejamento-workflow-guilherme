@@ -1,0 +1,29 @@
+﻿2026-10-15 16:20:51  == coletar-quintoandar: início ==
+2026-10-15 16:20:51  saída: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-15
+2026-10-15 16:20:51  critérios: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\Sites e critérios para Busca\criterios.json
+2026-10-15 16:20:52  critérios: preço 500000-1100000, área 35-70 m², tipos Apartamento/StudioOuKitchenette, viewport N-22,968 S-22,996 E-43,178 W-43,238
+2026-10-15 16:20:53  busca relevance offset 0: HTTP 200, total 100, hits 100, novos 100, acumulado 100
+2026-10-15 16:20:53  busca concluída: total API 100, ids distintos 100, chamadas 1, falhas 0
+2026-10-15 16:20:53  anúncios a processar: 100
+2026-10-15 16:22:23  progresso: 10/100 anúncios (10 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:22:45  progresso: 20/100 anúncios (20 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:22:59  página 893525146: ok na rodada 2 (o site tinha respondido 'indisponível')
+2026-10-15 16:23:11  progresso: 30/100 anúncios (30 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:23:36  progresso: 40/100 anúncios (40 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:23:59  progresso: 50/100 anúncios (50 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:24:24  progresso: 60/100 anúncios (60 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:24:49  progresso: 70/100 anúncios (70 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:25:13  progresso: 80/100 anúncios (80 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:25:29  página 895586788: ok na rodada 2 (o site tinha respondido 'indisponível')
+2026-10-15 16:25:39  progresso: 90/100 anúncios (90 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:25:59  página 895494811: ok na rodada 2 (o site tinha respondido 'indisponível')
+2026-10-15 16:26:07  progresso: 100/100 anúncios (100 páginas ok, 0 falhas, 0 sem dados)
+2026-10-15 16:26:07  == resumo ==
+2026-10-15 16:26:07  total informado pela API (hits.total.value): 100
+2026-10-15 16:26:07  ids distintos obtidos na busca: 100; fora dos critérios localmente: 0
+2026-10-15 16:26:07  linhas gravadas em bruto-quintoandar.csv: 100
+2026-10-15 16:26:07  páginas de anúncio: ok 100, falha 0, sem dados 0, puladas 0
+2026-10-15 16:26:07  com número: 93; com CEP: 100; com coordenada exata: 100
+2026-10-15 16:26:07  tempo total: 316,0 s
+2026-10-15 16:26:07  CSV: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-15\bruto-quintoandar.csv
+2026-10-15 16:26:07  RESULTADO: COMPLETO (exit 0)

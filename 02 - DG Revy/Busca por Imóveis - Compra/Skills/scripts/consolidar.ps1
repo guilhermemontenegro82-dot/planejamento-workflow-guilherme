@@ -48,6 +48,9 @@ $crit = Get-Content -Path $Criterios -Raw -Encoding UTF8 | ConvertFrom-Json
 $precoMin = [double]$crit.preco_min; $precoMax = [double]$crit.preco_max
 $areaMin = [double]$crit.area_util_min; $areaMax = [double]$crit.area_util_max
 $tiposOk = @($crit.tipos_incluidos | ForEach-Object { $_.ToString().ToLowerInvariant() })
+# condomínio mínimo (decisão do Guilherme em 15/10/2026): abaixo disso o anúncio fica fora; 0/ausente = sem regra.
+# Condomínio não informado (vazio, 0 ou R$ 1) não é eliminado: não dá para julgar.
+$condMin = if ($null -ne $crit.PSObject.Properties['condominio_min'] -and $null -ne $crit.condominio_min) { [double]$crit.condominio_min } else { 0 }
 
 # ---- módulo de área ----
 $temArea = $false
@@ -70,6 +73,9 @@ if ($brutos.Count -eq 0) { Log "ERRO: nenhum bruto-*.csv em $Pasta"; $linhasLog 
 $linhas = New-Object System.Collections.Generic.List[object]
 $resumo = [ordered]@{ rodada = (Split-Path -Leaf $Pasta); fontes = [ordered]@{}; }
 $vistos = @{}
+# anúncios vistos hoje no site mas fora dos critérios: vão para fora-criterios.csv para a base marcá-los
+# FORA DOS CRITÉRIOS direto (o bruto prova que estão no ar), sem reconsultar o site
+$foraLista = New-Object System.Collections.Generic.List[object]
 foreach ($arq in $brutos) {
     $dados = @(Import-Csv -Path $arq.FullName -Delimiter ';' -Encoding UTF8)
     $fonteArq = ($arq.BaseName -replace '^bruto-', '').ToUpperInvariant()
@@ -82,13 +88,19 @@ foreach ($arq in $brutos) {
         if ($vistos.ContainsKey($ch)) { $nDup++; continue }
         $vistos[$ch] = $true
         $preco = ToNum ([string]$d.preco); $area = ToNum ([string]$d.area_util)
+        $cond = ToNum ([string]$d.condominio_mes)
         $tipo = ([string]$d.tipo).Trim()
+        $stSite = ([string]$d.status_site).Trim().ToUpperInvariant()
         $motivoFora = ''
         if ($null -eq $preco -or $preco -lt $precoMin -or $preco -gt $precoMax) { $motivoFora = "preço $preco fora de $precoMin-$precoMax" }
         elseif ($null -eq $area -or $area -lt $areaMin -or $area -gt $areaMax) { $motivoFora = "área $area fora de $areaMin-$areaMax" }
         elseif ($tipo -ne '' -and -not ($tiposOk -contains $tipo.ToLowerInvariant())) { $motivoFora = "tipo '$tipo' não incluído" }
-        if ($motivoFora -ne '') { $nFora++; Log "  fora dos critérios: $ch ($motivoFora)"; continue }
-        $stSite = ([string]$d.status_site).Trim().ToUpperInvariant()
+        elseif ($condMin -gt 0 -and $null -ne $cond -and $cond -gt 1 -and $cond -lt $condMin) { $motivoFora = "condomínio $(FmtNum $cond) abaixo de $(FmtNum $condMin)" }
+        if ($motivoFora -ne '') {
+            $nFora++; Log "  fora dos critérios: $ch ($motivoFora)"
+            if ($stSite -eq '' -or $stSite -eq 'ATIVO') { $foraLista.Add([pscustomobject]@{ chave = $ch; fonte = $fonteArq; motivo = $motivoFora; preco = FmtNum $preco; area_util = FmtNum $area; condominio_mes = FmtNum $cond }) }
+            continue
+        }
         if ($stSite -ne '' -and $stSite -ne 'ATIVO') { $nFora++; Log "  status_site=$stSite no bruto (anúncio já inativo no site): $ch"; continue }
         $o = [ordered]@{}
         foreach ($c in $colsBruto) { $o[$c] = if ($d.PSObject.Properties[$c]) { [string]$d.$c } else { '' } }
@@ -159,6 +171,11 @@ Log "Duplicatas: $nGrupo grupos por endereço+número (D) e $nPredio só por rua
 $saida = Join-Path $Pasta 'coleta.csv'
 $ordem = $colsBruto + $colsExtra
 $linhas | Select-Object -Property $ordem | Export-Csv -Path $saida -Delimiter ';' -NoTypeInformation -Encoding UTF8
+$saidaFora = Join-Path $Pasta 'fora-criterios.csv'
+if ($foraLista.Count -gt 0) { $foraLista | Select-Object chave, fonte, motivo, preco, area_util, condominio_mes | Export-Csv -Path $saidaFora -Delimiter ';' -NoTypeInformation -Encoding UTF8 }
+elseif (Test-Path $saidaFora) { Remove-Item $saidaFora -Force }
+Log "fora-criterios.csv: $($foraLista.Count) anúncios no ar hoje, mas fora dos critérios"
+$resumo['fora_criterios_no_ar'] = $foraLista.Count
 $resumo['total_aceitos'] = $linhas.Count
 $resumo['area'] = $contArea
 $resumo['para_planilha'] = @($linhas | Where-Object { $_.dentro_area -ne 'NAO' }).Count

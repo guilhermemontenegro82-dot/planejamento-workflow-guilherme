@@ -760,6 +760,7 @@ try {
         $obsTxt = ''
         if ($nome -match '^(preco_min|preco_max)$') { $obsTxt = 'R$ (limites inclusivos)' }
         if ($nome -match '^(area_util_min|area_util_max)$') { $obsTxt = 'm² de área útil (limites inclusivos)' }
+        if ($nome -eq 'condominio_min') { $obsTxt = 'R$/mês; condomínio informado abaixo disso = FORA DOS CRITÉRIOS (não informado continua)' }
         if ($nome -match '^borda') { $obsTxt = 'metros (regra de LIMITE / A CONFIRMAR do consolidador)' }
         if ($p.Name.StartsWith('_')) { $obsTxt = 'nota do arquivo' }
         $saida += ,@($nome, $txt, $obsTxt)

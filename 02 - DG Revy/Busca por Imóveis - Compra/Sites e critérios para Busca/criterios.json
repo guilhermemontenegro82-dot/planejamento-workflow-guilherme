@@ -8,10 +8,12 @@
   "preco_max": 1100000,
   "area_util_min": 35,
   "area_util_max": 70,
+  "condominio_min": 1100,
+  "_condominio_nota": "15/10/2026, decisão do Guilherme: anúncio com condomínio informado abaixo de R$ 1.100/mês fica FORA DOS CRITÉRIOS (continua na base e na planilha, sem apagar). Condomínio não informado (vazio, 0 ou R$ 1) não é eliminado. 0 = sem regra.",
   "cidade": "Rio de Janeiro",
   "uf": "RJ",
   "bairros_busca": ["Ipanema", "Leblon", "Copacabana"],
-  "_bairros_nota": "Copacabana entra só pela fatia do Arpoador que o polígono de Ipanema cobre (Francisco Otaviano, Bulhões de Carvalho, Rainha Elizabeth, Raul Pompéia, Francisco Bhering, Joaquim Nabuco, Gomes Carneiro; pendentes: Francisco Sá e final da N. S. de Copacabana).",
+  "_bairros_nota": "Copacabana entra só pela fatia do Arpoador que o polígono de Ipanema cobre (Francisco Otaviano, Bulhões de Carvalho, Rainha Elizabeth, Raul Pompéia, Francisco Bhering, Joaquim Nabuco). Fora por decisão dele: Francisco Sá e final da N. S. de Copacabana (11/10/2026); Gomes Carneiro, Bartolomeu Mitre e Tubira (15/10/2026).",
   "poligonos": {
     "Ipanema": "Áreas de interesse/poligonos/ipanema.geojson",
     "Leblon": "Áreas de interesse/poligonos/leblon.geojson"

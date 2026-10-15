@@ -10,7 +10,7 @@ Guilherme. Não precisa de navegador nem de ninguém olhando.
 4. Quando quiser, preenche as colunas **AVALIAÇÃO (SÓCIOS)** e **OBSERVAÇÕES** na aba `IMÓVEIS`: elas sobrevivem às próximas atualizações.
 5. Para perguntar sem atualizar ("quais os melhores do Leblon?", "o que mudou?", "resumo para os sócios"): skill `busca-imoveis-consultar` (funciona também no Cowork, lendo a planilha/base da pasta).
 
-Para mudar a busca: editar `Sites e critérios para Busca\criterios.json` (preço, área, tipos), `Listagem das ruas\ruas.csv` (ruas) ou pedir ao Claude para redesenhar os polígonos (`Áreas de interesse\poligonos\poligonos.html` mostra os atuais no navegador).
+Para mudar a busca: editar `Sites e critérios para Busca\criterios.json` (preço, área, tipos, condomínio mínimo), `Listagem das ruas\ruas.csv` (ruas) ou pedir ao Claude para redesenhar os polígonos (`Áreas de interesse\poligonos\poligonos.html` mostra os atuais no navegador).
 
 ## O que acontece quando ele pede a atualização
 ```
@@ -27,7 +27,7 @@ Para mudar a busca: editar `Sites e critérios para Busca\criterios.json` (preç
 Tempo esperado: alguns minutos (a coleta é a parte lenta; páginas de anúncio do QuintoAndar e do Chaves na Mão são abertas uma a uma).
 
 ## Como ler a planilha
-- `STATUS`: `ATIVO` (no ar e dentro da busca), `NOVO` destacado em verde na rodada em que entrou, `FORA DOS CRITÉRIOS` (continua no ar, mas preço/área saíram da faixa ou o endereço ficou fora da área), `REMOVIDO` (sumiu do site; linha em cinza, com a data).
+- `STATUS`: `ATIVO` (no ar e dentro da busca), `NOVO` destacado em verde na rodada em que entrou, `FORA DOS CRITÉRIOS` (continua no ar, mas preço, área ou condomínio saíram da faixa, ou o endereço ficou fora da área ou numa rua que o Guilherme excluiu), `REMOVIDO` (sumiu do site; linha em cinza, com a data).
 - `ÁREA DE INTERESSE`: `SIM` (dentro do polígono), `LIMITE` (a até 50 m da borda ou nas 2 vias pendentes), `A CONFIRMAR` (sem número ou sem coordenada; a rua está na lista). Amarelo pede uma olhada humana.
 - `VALOR/M²` e `CUSTO MENSAL` (condomínio + IPTU) são fórmulas. IPTU sempre em R$/mês.
 - **Agrupar por faixas (pedido de 11/10/2026), de dois jeitos:**

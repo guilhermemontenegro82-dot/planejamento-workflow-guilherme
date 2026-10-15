@@ -17,6 +17,11 @@ if ($Modo -eq 'listar') {
     if (-not (Test-Path $Base)) { Write-Host "base.csv não existe: nada a verificar (primeira rodada)"; exit 0 }
     $vistos = @{}
     if (Test-Path $Coleta) { foreach ($c in @(Import-Csv -Path $Coleta -Delimiter ';' -Encoding UTF8)) { if ($c.chave) { $vistos[[string]$c.chave] = $true } } }
+    # vistos no site hoje, mas fora dos critérios (fora-criterios.csv do consolidador): não precisam de verificação
+    $fora = Join-Path $Pasta 'fora-criterios.csv'
+    $nFora = 0
+    if (Test-Path $fora) { foreach ($f in @(Import-Csv -Path $fora -Delimiter ';' -Encoding UTF8)) { if ($f.chave -and -not $vistos.ContainsKey([string]$f.chave)) { $vistos[[string]$f.chave] = $true; $nFora++ } } }
+    if ($nFora -gt 0) { Write-Host "fora-criterios.csv: $nFora chaves no ar hoje fora dos critérios (sem verificação)" }
     $baseRows = @(Import-Csv -Path $Base -Delimiter ';' -Encoding UTF8)
     $total = 0
     foreach ($f in ($Fontes -split ',')) {
