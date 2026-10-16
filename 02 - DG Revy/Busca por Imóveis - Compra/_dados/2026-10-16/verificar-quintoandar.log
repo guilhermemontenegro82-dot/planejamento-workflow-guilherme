@@ -1,0 +1,9 @@
+﻿2026-10-16 15:10:46  == verificar-quintoandar: início ==
+2026-10-16 15:10:47  saída: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-16
+2026-10-16 15:10:47  ids a verificar: 1
+2026-10-16 15:10:49  1/1 892991669: NAO_ENCONTRADO | HTTP 404
+2026-10-16 15:10:49  == resumo ==
+2026-10-16 15:10:49  verificados: 1 | ATIVO 0 | INATIVO 0 | NAO_ENCONTRADO 1 | ERRO 0
+2026-10-16 15:10:49  tempo total: 2,5 s
+2026-10-16 15:10:49  CSV: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-16\verificacao-quintoandar.csv
+2026-10-16 15:10:49  RESULTADO: COMPLETO (exit 0)

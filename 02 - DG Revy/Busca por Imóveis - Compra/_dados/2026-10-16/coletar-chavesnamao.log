@@ -1,0 +1,48 @@
+﻿14:55:16 Coletor Chaves na Mão | endpoint=mapa | level1=imoveis-a-venda | filtro=pmin:500000,pmax:1100000,amin:35,amax:70
+14:55:16 Saída: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-16
+14:55:16 Caixa Ipanema_Arpoador: N=-22.97439 S=-22.99782 E=-43.186 W=-43.22307
+14:55:17 Caixa Leblon: N=-22.9745 S=-22.9925 E=-43.2125 W=-43.239
+14:55:17 Complemento por bairro (level3, endpoint lista): ipanema, leblon
+14:55:17 --- 1) Busca ---
+14:55:45 Caixa Ipanema_Arpoador: totalResults(site)=561 | itens recebidos=561 | novos (não vistos antes)=561 | lotes ok=38 falha=0
+14:55:53 Caixa Leblon: totalResults(site)=127 | itens recebidos=127 | novos (não vistos antes)=106 | lotes ok=9 falha=0
+14:56:05   level3-ipanema pg=15 veio com 'similares' da cidade (pageBreak=[228,0,5059], totalListing=5287): fim dos resultados reais
+14:56:05 Escopo level3-ipanema: totalListing(site)=228 (reais=228) | itens recebidos=210 | fora da caixa=0 | novos=2 | páginas ok=14 falha=0 | pg=15 veio com 'similares' da cidade (pageBreak=[228,0,5059], totalListing=5287): fim dos resultados reais
+14:56:05   AVISO: recebidos < resultados reais declarados em level3-ipanema (o endpoint 'lista' mistura 'similares' nas últimas ~2 páginas e perde ~25 anúncios; use -Endpoint mapa)
+14:56:08   level3-leblon pg=4 veio com 'similares' da cidade (pageBreak=[71,0,5267], totalListing=5338): fim dos resultados reais
+14:56:08 Escopo level3-leblon: totalListing(site)=71 (reais=71) | itens recebidos=45 | fora da caixa=0 | novos=1 | páginas ok=3 falha=0 | pg=4 veio com 'similares' da cidade (pageBreak=[71,0,5267], totalListing=5338): fim dos resultados reais
+14:56:08   AVISO: recebidos < resultados reais declarados em level3-leblon (o endpoint 'lista' mistura 'similares' nas últimas ~2 páginas e perde ~25 anúncios; use -Endpoint mapa)
+14:56:08 Busca: 670 anúncios únicos em 51 s
+14:56:08 --- 2) Filtro local dos critérios ---
+14:56:08 Aceitos: 547 | excluídos: fora de área=0, fora de preço=0, não é venda=0, sem preço/área=0, tipo não residencial=123
+14:56:08 --- 3) Detalhes por anúncio (547) ---
+14:56:52   50/547 detalhes (44 s)
+14:57:34   100/547 detalhes (86 s)
+14:58:17   150/547 detalhes (128 s)
+14:59:01   200/547 detalhes (172 s)
+14:59:45   250/547 detalhes (217 s)
+15:00:29   300/547 detalhes (261 s)
+15:01:12   350/547 detalhes (304 s)
+15:01:55   400/547 detalhes (347 s)
+15:02:36   450/547 detalhes (388 s)
+15:03:17   500/547 detalhes (428 s)
+15:03:57 Detalhes: ok=547 vazio=0 falha=0 inativos=0 em 468 s
+15:03:57 --- 4) Conferência de 3 página(s) HTML de anúncio ---
+15:03:58   página 42996251: dateModified=2026-10-02T20:57:58.000Z (API updatedAt=2026-10-02T20:57:58.000) | Condomínio='R$ 880/mês' (API 'R$ 880') | IPTU='R$ 174' (API 'R$ 174') | active true=12 false=0 | 404=False | título com o id=True
+15:04:00   página 20021472: dateModified=2026-07-29T08:17:19.000Z (API updatedAt=2026-07-29T08:17:19.000) | Condomínio='R$ 600/mês' (API 'R$ 600') | IPTU='R$ 1.298' (API 'R$ 1.298') | active true=12 false=0 | 404=False | título com o id=True
+15:04:02   página 45977731: dateModified=2026-09-19T17:53:20.000Z (API updatedAt=2026-09-19T17:53:20.000) | Condomínio='R$ 2.400/mês' (API 'R$ 2.400') | IPTU='R$ 376' (API 'R$ 376') | active true=9 false=0 | 404=False | título com o id=True
+15:04:02 --- 5) CSV ---
+15:04:09 --- Resumo ---
+15:04:09   Caixa Ipanema_Arpoador: totalResults(site)=561 | itens recebidos=561 | novos (não vistos antes)=561 | lotes ok=38 falha=0
+15:04:09   Caixa Leblon: totalResults(site)=127 | itens recebidos=127 | novos (não vistos antes)=106 | lotes ok=9 falha=0
+15:04:09   Escopo level3-ipanema: totalListing(site)=228 (reais=228) | itens recebidos=210 | fora da caixa=0 | novos=2 | páginas ok=14 falha=0 | pg=15 veio com 'similares' da cidade (pageBreak=[228,0,5059], totalListing=5287): fim dos resultados reais
+15:04:09   Escopo level3-leblon: totalListing(site)=71 (reais=71) | itens recebidos=45 | fora da caixa=0 | novos=1 | páginas ok=3 falha=0 | pg=4 veio com 'similares' da cidade (pageBreak=[71,0,5267], totalListing=5338): fim dos resultados reais
+15:04:09   Únicos na busca: 670 | aceitos (critérios): 547 | linhas no CSV: 547
+15:04:09   Tipos: Apartamento=503, Kitnet/Studio=27, Flat=17
+15:04:09   Bairros (site): Copacabana=291, Ipanema=151, Leblon=59, Gávea=45, Lagoa=1
+15:04:09   Com número: 64 | com coordenada: 526 | precisão: aproximada=462, exata=64, nenhuma=21 | lat/lon trocados corrigidos: 3
+15:04:09   IPTU: ano (descrição)=7, ano (descrição: cota mensal x 10 ou 12)=3, ano (estimado pelo valor)=226, mês (descrição)=4, mês (estimado pelo valor)=250, sem IPTU=57 (limite mensal = R$ 700)
+15:04:09   Falhas de rede após 3 tentativas: 0 | escopos com cobertura truncada: 0
+15:04:09   Tempo total: 533 s (busca 51 s, detalhes 468 s)
+15:04:09   CSV: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-16\bruto-chavesnamao.csv
+15:04:09 RESULTADO: COMPLETO (exit 0)

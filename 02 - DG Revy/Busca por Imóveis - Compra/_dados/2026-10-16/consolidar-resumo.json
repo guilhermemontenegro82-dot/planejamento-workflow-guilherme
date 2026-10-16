@@ -1,0 +1,34 @@
+﻿{
+    "rodada":  "2026-10-16",
+    "fontes":  {
+                   "CHAVESNAMAO":  {
+                                       "brutos":  547,
+                                       "fora_criterios":  327,
+                                       "duplicados_chave":  0,
+                                       "aceitos":  220
+                                   },
+                   "QUINTOANDAR":  {
+                                       "brutos":  98,
+                                       "fora_criterios":  60,
+                                       "duplicados_chave":  0,
+                                       "aceitos":  38
+                                   },
+                   "VIVAREAL":  {
+                                    "brutos":  5369,
+                                    "fora_criterios":  3575,
+                                    "duplicados_chave":  0,
+                                    "aceitos":  1794
+                                }
+               },
+    "fora_criterios_no_ar":  3962,
+    "total_aceitos":  2052,
+    "area":  {
+                 "SIM":  237,
+                 "LIMITE":  14,
+                 "A CONFIRMAR":  10,
+                 "NAO":  1791
+             },
+    "para_planilha":  261,
+    "grupos_duplicata":  19,
+    "gerado_em":  "2026-10-16 15:10"
+}
