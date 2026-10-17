@@ -1,0 +1,17 @@
+﻿2026-10-17 09:09:25 === verificar-vivareal.ps1 ===
+2026-10-17 09:09:25 chaves lidas de D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-17\a-verificar-vivareal.csv: 17 ids VivaReal, 0 chaves de outras fontes ignoradas
+2026-10-17 09:09:26   lote 1: 17 ids pedidos, 5 encontrados, 12 para confirmar individualmente
+2026-10-17 09:09:27   id 2912620936: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:28   id 2915546694: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:29   id 2912620937: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:30   id 2638878564: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:31   id 2912620942: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:32   id 2915310644: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:33   id 2915605870: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:33   id 2912621225: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:34   id 2912622819: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:35   id 2912619052: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:36   id 2906152823: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:36   id 2908907802: NAO_ENCONTRADO (consulta individual: totalCount=0)
+2026-10-17 09:09:37 Resumo: 17 ids | ATIVO 5 | INATIVO 0 | NAO_ENCONTRADO 12 | ERRO 0 | chamadas 13 | 11,7 s
+2026-10-17 09:09:37 CSV: D:\12- Claude - works\02 - DG Revy\Busca por Imóveis - Compra\_dados\2026-10-17\verificacao-vivareal.csv
