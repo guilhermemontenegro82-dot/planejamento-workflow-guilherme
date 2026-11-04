@@ -93,10 +93,10 @@ $CONTRATOS = @(
      Rotulo = 'Esquadrias, janelas e box — Julio'
      Escopo = @(12); Direto = $true; SoDG = $true }
 )
-# Valor contratado que prevalece sobre o quadro, com o motivo (vai para a ressalva)
-$CONTRATO_FIXO = @{
-  'VP|Tiago' = @{ Val = 12250; Motivo = 'o quadro registra R$ 6.000,00, mas a planilha do Diogo mostra R$ 12.250,00 pagos (R$ 11.250,00 em 18/09 e R$ 1.000,00 de complemento); decisão do Guilherme em 03/11/2026: vale o pago, e o quadro precisa ser atualizado' }
-}
+# Valor contratado que prevalece sobre o quadro, com o motivo (vai para a ressalva).
+# Pago acima do quadro NAO precisa entrar aqui: a regra do Guilherme (04/11/2026) e
+# automatica — vale o pago, o quadro e desconsiderado e o desvio fica anotado.
+$CONTRATO_FIXO = @{}
 $N_ETAPAS = 18          # os escopos acima dependem desta numeracao
 $N_AC     = 5           # etapa Ar Condicionado
 
@@ -525,11 +525,16 @@ if ($temMDO) {
       $v = $pg; $fonte = 'planilha do Diogo (pago = contratado)'
       $motivo = 'o quadro de fechamentos não traz valor fechado para esta empreitada; enquanto não trouxer, o contratado é o próprio valor pago e o saldo aparece zerado'
     }
+    # pago acima do combinado: vale o pago, o quadro e desconsiderado e o desvio fica
+    # rastreavel (aba 5, aba 7 e ressalva) — regra do Guilherme, 04/11/2026
+    $desvio = 0.0; $vQuadro = 0.0
     if ($temDG -and $pg -gt $v + 0.005) {
-      throw ("Contrato $($ct.Chave): pago R$ " + ("{0:N2}" -f $pg) + " na planilha do Diogo supera o valor fechado R$ " + ("{0:N2}" -f $v) + ". Acrescentar em `$CONTRATO_FIXO ou corrigir o quadro.")
+      $vQuadro = $v; $desvio = [math]::Round($pg - $v, 2); $v = $pg
+      $fonte = 'planilha do Diogo — DESVIO sobre o quadro'
+      $motivo = ("DESVIO: o quadro de fechamentos registra R$ " + ("{0:N2}" -f $vQuadro) + " combinados, mas a planilha do Diogo mostra R$ " + ("{0:N2}" -f $pg) + " pagos — R$ " + ("{0:N2}" -f $desvio) + " (" + ("{0:P0}" -f $(if ($vQuadro -gt 0) { $desvio / $vQuadro } else { 0 })) + ") acima do combinado. O quadro foi desconsiderado e o pago vale como contrato; convém apurar o motivo com o Diogo")
     }
     $pct = if ($v -gt 0) { $pg / $v } else { 0.0 }
-    $ctResumo += @{ Chave = $ct.Chave; Rotulo = $ct.Rotulo; Val = $v; Pago = $pg; Pct = $pct; Saldo = [math]::Round($v - $pg, 2); Fonte = $fonte; Motivo = $motivo; Escopo = $ct.Escopo }
+    $ctResumo += @{ Chave = $ct.Chave; Rotulo = $ct.Rotulo; Val = $v; Pago = $pg; Pct = $pct; Saldo = [math]::Round($v - $pg, 2); Fonte = $fonte; Motivo = $motivo; Escopo = $ct.Escopo; Desvio = $desvio; VQuadro = $vQuadro }
   }
 
   foreach ($cr in $ctResumo) {
@@ -1363,7 +1368,9 @@ if ($temMDO) {
     if ($temDG -and $pctCtTxt.ContainsKey($d.Chave)) {
       $cr = $pctCtTxt[$d.Chave]
       $obsM += "; pago " + ("{0:P1}" -f $cr.Pct) + " do contrato (planilha do Diogo) → incorrido neste serviço R$ " + ("{0:N2}" -f $d.Inc)
+      if ($cr.Desvio -gt 0) { $obsM += "; DESVIO: combinado R$ " + ("{0:N2}" -f $cr.VQuadro) + " no quadro, pago R$ " + ("{0:N2}" -f $cr.Pago) + " (+R$ " + ("{0:N2}" -f $cr.Desvio) + ")" }
     }
+    if ($temDG -and $pctCtTxt.ContainsKey($d.Chave) -and $pctCtTxt[$d.Chave].Desvio -gt 0) { $ws5.Range("B$($rr):K$($rr)").Interior.Color = BGR 255 199 206 }
     SetV $ws5.Cells.Item($rr,11) ($obsM)
     if ($d.Direto) { $ws5.Range("B$($rr):K$($rr)").Interior.Color = $C_DG }
     $rr++
@@ -1690,7 +1697,8 @@ if ($temDG) {
     foreach ($o in @($mdoOrf | Where-Object { $_.Chave -eq $cr.Chave })) { $inc += [math]::Round($o.Val * $cr.Pct, 2) }
     SetV $ws7.Cells.Item($r,2) ($cr.Rotulo); SetV $ws7.Cells.Item($r,3) ($cr.Val); SetV $ws7.Cells.Item($r,4) ($cr.Fonte)
     SetV $ws7.Cells.Item($r,5) ($cr.Pago); SetV $ws7.Cells.Item($r,6) ($cr.Pct); SetV $ws7.Cells.Item($r,7) ($cr.Saldo); SetV $ws7.Cells.Item($r,8) ([math]::Round($inc,2))
-    if ($cr.Motivo -ne '') { $ws7.Range("B$($r):H$($r)").Interior.Color = BGR 255 242 204 }
+    if ($cr.Desvio -gt 0) { $ws7.Range("B$($r):H$($r)").Interior.Color = BGR 255 199 206 }
+    elseif ($cr.Motivo -ne '') { $ws7.Range("B$($r):H$($r)").Interior.Color = BGR 255 242 204 }
     $r++
   }
   SetV $ws7.Cells.Item($r,2) ("TOTAL"); SetV $ws7.Cells.Item($r,3) ($mdoTotC); SetV $ws7.Cells.Item($r,5) ($dgPagoTot)
@@ -1701,7 +1709,7 @@ if ($temDG) {
   $ws7.Range("F$($p7):F$($r)").NumberFormatLocal = '0,0%'
   $ws7.Range("B$($p7):H$($r)").WrapText = $true; $ws7.Range("B$($p7):H$($r)").VerticalAlignment = -4108
   $r++
-  Par7 $r "Como ler: o VALOR FECHADO é o compromisso total (quadro de fechamentos da planilha de controle, ou valor fixado aqui quando o quadro está desatualizado ou vazio). O PAGO é o que o Diogo já desembolsou. O percentual pago é aplicado à fatia de cada serviço (aba 3, coluna de contratos pagos) — isso é o incorrido. Linhas em amarelo têm observação na seção 5."; $r += 2
+  Par7 $r "Como ler: o VALOR FECHADO é o compromisso total (quadro de fechamentos da planilha de controle, ou valor fixado aqui quando o quadro está desatualizado ou vazio). O PAGO é o que o Diogo já desembolsou. O percentual pago é aplicado à fatia de cada serviço (aba 3, coluna de contratos pagos) — isso é o incorrido. Linhas em amarelo têm observação na seção 5; em vermelho, o pago passou do combinado no quadro (desvio a apurar)."; $r += 2
 
   Sec7 $r "4. CONFERÊNCIA — COMO OS NÚMEROS FECHAM"; $r++
   $p7 = $r
