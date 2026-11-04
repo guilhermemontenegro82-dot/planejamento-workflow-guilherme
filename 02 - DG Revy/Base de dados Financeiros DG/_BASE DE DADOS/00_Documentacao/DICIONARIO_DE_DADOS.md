@@ -169,3 +169,58 @@ ainda não pago. Somar os dois numa coluna só apagaria essa diferença.
 > (ex.: "ar condicionado (2 de 18k; 3 de 12k)"). O arquivo está correto — os campos estão entre
 > aspas — mas `awk` não respeita aspas e quebra essas linhas. Use `Import-Csv` no PowerShell, ou um
 > parser que entenda CSV de verdade.
+
+---
+
+## Incluído em 04/11/2026 — planilha do Diogo, 18 etapas e indicadores do FxF
+
+### 01_Extracao_Bruta\lancamentos_diogo.csv — 96 linhas
+Extração fiel de `Custos a considerar\Custos Não Contabilizados pelo GM.xlsx` (uma tabela por obra, lado a
+lado). **Mesmas colunas de `lancamentos_brutos.csv`** mais `origem_coluna` e `fonte_pagamento = DIOGO`.
+`id_lancamento` = `OBRA-DG<item>` (ex. `RAI601-DG0010`). Não há K4 para conferir: a conciliação é feita no
+script 03 contra o FxF (todo item precisa estar classificado lá, e os valores batem).
+`_conciliacao_diogo.csv`: itens, soma e período por obra.
+
+### 02_Base\fato_lancamentos.csv — coluna nova `fonte_pagamento`
+`GM` (aba LANÇAMENTO, dentro da K4) ou `DIOGO` (planilha do Diogo, fora da K4). Chave do FxF para linha do
+Diogo: `origem_linha = "DG <item>"` em `fato_alocacao_servico.csv` (coluna `origem_fonte` diz qual é).
+`servico` agora é uma das **18 etapas** (`99_Scripts\_servicos.ps1`), com `5. Ar Condicionado`.
+
+### 02_Base\fato_pagamentos_contrato.csv — 34 linhas
+Itens da planilha do Diogo que o FxF marcou como `CONTRATO PAGO — <contrato>` (Bruno, Ivan, Tiago). **Não
+são custo**: são o pago dos contratos de mão de obra. Ficam fora de `fato_lancamentos`. Colunas:
+`id_pagamento`, `id_obra`, `data`, `descricao_original`, `fornecedor`, `valor`, `contrato_fxf`,
+`chave_contrato` (Bruno/Ivan/Tiago/Ronaldo), origem. Marcenaria (Junior) e esquadrias (Julio) NÃO estão
+aqui: entram em `fato_lancamentos` como custo direto de 16. Marcenaria / 12. Esquadrias.
+
+### 02_Base\fxf_indicadores.csv — 4 linhas (uma por obra em andamento)
+Lido da aba "1. Resumo" de cada FxF: `posicao_em`, `avanco_fisico_realizado` (fração), `material_total_fxf`,
+`diogo_material_indiretos`, `contratos_fechados`, `contratos_pagos`, `custo_ate_data`, **`custo_projetado`**
+(material extrapolado pelo avanço físico + contratos fechados cheios). A base não recalcula: consome.
+
+### 02_Base\fato_mao_de_obra.csv — colunas novas
+| Campo | Descrição |
+|---|---|
+| `valor_quadro` | O que a célula laranja do QUADRO FECHAMENTOS registra |
+| `valor_contrato` | O que vale: o quadro, ou o pago pelo Diogo quando este é maior ("vale o pago") |
+| `desvio_quadro` | `valor_contrato − valor_quadro` quando houve desvio (Tiago/VIS509: +6.250) |
+| `valor_pago_contrato` | Pago que **já está na aba LANÇAMENTO** (equipe do Bruno no Leme; "Total pago" do quadro). O script 05 desconta antes de somar o contrato |
+| `valor_pago_diogo` | Pago pelo Diogo, fora da aba LANÇAMENTO. Não é descontado de nada |
+| `valor_pago_total`, `saldo_contrato` | Soma dos dois pagos; contrato − pago total |
+
+### 04_Saidas\resumo_por_obra.csv — colunas novas
+`custo_planilha_diogo` (parte do `total_obra` paga pelo Diogo), `mdo_paga_diogo`, `avanco_fisico_fxf`,
+`custo_projetado_fxf`, `custo_m2_projetado_fxf`, `fxf_arquivo`, `fxf_posicao`.
+
+### 04_Saidas\benchmark_por_servico.csv — colunas novas
+`base_amostra` = `CONCLUIDAS` ou `EM ANDAMENTO (sem dado nas concluidas)` (marcenaria, última demão);
+`obras_lista`. `custo_total_5obras` mantém o nome por compatibilidade, mas é o total das obras da amostra.
+
+### 04_Saidas\mao_de_obra_por_obra.csv — colunas novas
+`mdo_quadro`, `mdo_paga_diogo`, `mdo_paga_total`, `mdo_saldo`, `contratos_com_desvio`.
+Em `benchmark_mao_de_obra.csv`, serviço com **uma obra só** sai como PROVISORIO (CV zero não é estabilidade).
+
+### Os três totais por m² (RESUMO, aba Resumo; cliente, aba 7)
+- **Histórico** = material ponderado das 5 concluídas + MDO ponderada das 4 em andamento.
+- **Geral, 9 obras** = [Σ material das 5 concluídas + Σ(área × MDO/m² ponderada) + Σ custo projetado das 4] ÷ área das 9.
+- **Só as 4 em andamento** = Σ custo projetado do FxF ÷ área das 4. Linha de apoio: realizado + contratos fechados.

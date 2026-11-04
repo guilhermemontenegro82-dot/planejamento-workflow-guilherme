@@ -4,7 +4,11 @@ Banco histórico de custos das obras de reforma da DG. Nasceu para que perguntas
 "qual nosso custo médio por m²?" ou "quanto custa um banheiro?" sejam respondidas a partir de uma
 base já destrinchada, em vez de reabrir planilhas e projetos a cada pergunta.
 
-**Comece por:** `04_Saidas\BASE_DG.xlsx`, aba *1. Leia-me*.
+**Comece por:** `RESUMO - Custos de Obras DG.xlsx` (raiz da pasta do projeto), aba *1. Resumo*.
+A base completa está em `04_Saidas\BASE_DG.xlsx`, aba *1. Leia-me*. A planilha para a Maré Capital é
+`DG - Base de Custos para Mare Capital.xlsx`, também na raiz.
+
+Estado em **04/11/2026**. Histórico das revisões em `REVISAO_*.md` nesta pasta.
 
 ---
 
@@ -14,33 +18,51 @@ A base tem **duas metades que não se somam**:
 
 - **5 obras concluídas** — só material e serviços de terceiros. A mão de obra da equipe não está
   nas planilhas de origem dessas obras.
-- **3 obras em andamento** (Rainha 601, Prudente 614, Visconde 452) — têm os contratos de mão de
-  obra, lançados em 29/09/2026 a partir das células laranja da aba `QUADRO FECHAMENTOS`. São
-  valores **contratados, ainda não pagos**: o "Total pago" está zerado nos nove contratos.
+- **4 obras em andamento** (Gustavo Sampaio 403, Prudente 614, Rainha 601, Visconde 452) — têm os
+  contratos de mão de obra (células laranja da aba `QUADRO FECHAMENTOS`) e, desde 04/11/2026, a
+  **planilha do Diogo**: os gastos que o Diogo paga fora do controle do GM (pagamentos de mão de obra,
+  marcenaria, esquadrias, projeto, ART, seguro, ferramentas e acompanhamento técnico).
 
 Por isso o R$/m² de material das concluídas **não é comparável** com um R$/m² que inclua mão de
 obra, e na tabela de custo por serviço a MDO fica em **coluna própria**, nunca somada ao material.
+
+### Os três totais por m² (aba Resumo)
+
+| Total | Como é feito | 04/11/2026 |
+|---|---|---|
+| **Histórico** | material ponderado das 5 concluídas (1.874,14) + MDO ponderada das 4 em andamento (1.614,99) | **R$ 3.489,13/m²** |
+| **Geral, 9 obras** | entregues com material real + MDO *imputada* (MDO/m² ponderada das 4 × área) + em andamento pelo custo **projetado** do FxF; ÷ área das 9 (642,5 m²) | **R$ 4.194,26/m²** |
+| **Só as 4 em andamento** | custo projetado do FxF R08 (material extrapolado pelo avanço físico + contratos fechados cheios) ÷ 380 m² | **R$ 4.681,35/m²** |
+
+Linha de apoio: as 4 em andamento pelo realizado + contratos fechados dão R$ 4.119,81/m² — subestima,
+porque as obras estão entre 60% e 90% de execução. A base **não recalcula a projeção**: lê a do FxF
+(`02_Base\fxf_indicadores.csv`), que é quem acompanha o cronograma.
 
 ---
 
 ## O que tem dentro
 
-9 obras — 5 concluídas, 4 em andamento — e 1.484 lançamentos financeiros, R$ 1.019.369,56.
+9 obras — 5 concluídas, 4 em andamento. 1.742 lançamentos únicos (1.680 da aba LANÇAMENTO + 96 da
+planilha do Diogo − 34 pagamentos de contrato, que ficam à parte), R$ 1.523.399,02 em
+`fato_lancamentos`; mais R$ 380.421,62 de pagamentos de contrato e R$ 613.697,10 de MDO contratada.
 
-| Obra | Status | Lanç. | Total | Área | R$/m² |
-|---|---|---|---|---|---|
-| ATA603 Ataulfo de Paiva 630/603 | Concluída | 189 | 99.175,06 | 54 m² | 1.836,58 |
-| PRU103 Prudente de Morais 1757/103 | Concluída | 159 | 94.090,55 | 100 m² | 940,91 |
-| PRU104 Prudente de Morais 1757/104 | Concluída | 197 | 93.142,37 | 55 m² | 1.693,50 |
-| VIS803 Visconde de Pirajá 584/803 | Concluída | 176 | 107.159,71 | 43,5 m² | 2.463,44 |
-| VIS401 Visconde de Pirajá 584/401 | Concluída | 190 | 98.394,08 | 55 m² | 1.788,98 |
-| GUS403 Gustavo Sampaio 528/403 | Andamento | 129 | 146.544,31 | 63 m² | — |
-| PRU614 Prudente de Morais 614/103 | Andamento | 69 | 58.396,12 | 80 m² | — |
-| RAI601 Rainha da Bélgica 621/601 | Andamento | 251 | 236.397,68 | 187 m² | — |
-| VIS509 Visconde de Pirajá 452/509 | Andamento | 124 | 86.069,68 | 50 m² | — |
+| Obra | Status | Lanç. | Total (material) | Área | R$/m² material | R$/m² c/ MDO | Projetado R$/m² |
+|---|---|---|---|---|---|---|---|
+| ATA603 Ataulfo de Paiva 630/603 | Concluída | 189 | 99.175,06 | 54 m² | 1.836,58 | — | — |
+| PRU103 Prudente de Morais 1757/103 | Concluída | 159 | 94.090,55 | 55 m² | 1.710,74 | — | — |
+| PRU104 Prudente de Morais 1757/104 | Concluída | 197 | 93.142,37 | 55 m² | 1.693,50 | — | — |
+| VIS803 Visconde de Pirajá 584/803 | Concluída | 176 | 107.159,71 | 43,5 m² | 2.463,44 | — | — |
+| VIS401 Visconde de Pirajá 584/401 | Concluída | 190 | 98.394,08 | 55 m² | 1.788,98 | — | — |
+| GUS403 Gustavo Sampaio 528/403 | 65% | 210 | 211.356,39 | 63 m² | 3.354,86 | 4.495,18 | 5.667,22 |
+| PRU614 Prudente de Morais 614/103 | 60% | 107+17 | 122.572,61 | 80 m² | 1.532,16 | 3.044,66 | 4.086,52 |
+| RAI601 Rainha da Bélgica 621/601 | 90% | 301+53 | 528.631,08 | 187 m² | 2.826,90 | 3.992,68 | 4.159,23 |
+| VIS509 Visconde de Pirajá 452/509 | 84% | 151+26 | 168.877,17 | 50 m² | 3.377,54 | 5.842,54 | 6.343,64 |
 
-Obra em andamento tem desembolso incompleto: por isso não entra em média histórica e não tem R$/m²
-publicado. O campo `status_obra` separa as duas coisas em todas as tabelas.
+"Lanç." das obras em andamento: aba LANÇAMENTO + planilha do Diogo. Obra em andamento tem desembolso
+incompleto: não entra nas médias de material por disciplina (exceto onde as concluídas não têm dado
+nenhum — marcenaria, última demão — marcado `base_amostra`). O campo `status_obra` separa tudo.
+
+Material ponderado das 5 concluídas (262,5 m²): **R$ 1.874,14/m²**; média 1.898,65; mediana 1.788,98.
 
 ---
 
@@ -48,192 +70,124 @@ publicado. O campo `status_obra` separa as duas coisas em todas as tabelas.
 
 ```
 _BASE DE DADOS\
-├── 00_Documentacao\   este README, dicionário de dados, critérios, logs
-├── 01_Extracao_Bruta\ extração fiel das planilhas, sem interpretação
+├── 00_Documentacao\   este README, dicionário de dados, revisões, logs
+├── 01_Extracao_Bruta\ extração fiel das planilhas (GM e Diogo), sem interpretação
 ├── 02_Base\           as tabelas da base
 ├── 03_Pendencias\     o que precisa da conferência do Guilherme
 ├── 04_Saidas\         BASE_DG.xlsx e os CSVs de resultado
-└── 99_Scripts\        os .ps1, reexecutáveis
+├── 99_Scripts\        os .ps1, reexecutáveis; _servicos.ps1 = lista única das 18 etapas
+└── _trabalho\         logs de execução e scripts temporários
 ```
 
-### Como atualizar quando uma obra nova fechar
+### Fontes lidas (nunca alteradas)
 
-Rode os scripts em ordem, de `99_Scripts`:
+- `Obras Concluídas\*\Controle Financeiro\*.xlsx` e `Obras em Andamento\*\Controle Financeiro\*.xlsx`
+  (abas LANÇAMENTO, K4 = total; QUADRO FECHAMENTOS). Só o arquivo da raiz; subpastas "Desatualizada" ficam fora.
+- `Custos a considerar\Custos Não Contabilizados pelo GM.xlsx` — planilha do Diogo (uma tabela por obra).
+- `Cronograma\Físico x Financeiro\FxF - *.xlsx` — a classificação conferida e os indicadores (avanço, projetado).
+  Raiz primeiro; `Desatualizados` só em último caso, com aviso.
+
+### Como atualizar
+
+Primeiro o FxF (a base consome o FxF, nunca o contrário), depois, de `99_Scripts`, nesta ordem:
 
 ```powershell
-.\01_extrair_lancamentos.ps1      # extrai e concilia com K4
-.\02_importar_classificacao_fxf.ps1
-.\03_classificar_lancamentos.ps1  # classifica e afere as regras
-.\04_montar_dim_obras.ps1         # áreas e sanidade de R$/m²
-.\05_ratear_e_consolidar.ps1      # rateio e custo por serviço
-.\06_gerar_planilha.ps1           # BASE_DG.xlsx
-.\08_analisar_banheiros.ps1      # areas molhadas
-.\10_importar_mao_de_obra.ps1    # contratos de MDO (celulas laranja)
-.\11_benchmark_mao_de_obra.ps1   # MDO por m2 + grau de confianca
-.\09_gerar_resumo_raiz.ps1       # planilha RESUMO na raiz
+.\01_extrair_lancamentos.ps1        # aba LANCAMENTO, concilia com K4
+.\01b_extrair_custos_diogo.ps1      # planilha do Diogo
+.\02_importar_classificacao_fxf.ps1 # classificacao do FxF + indicadores (projetado)
+.\03_classificar_lancamentos.ps1    # classifica GM + Diogo; separa pagamentos de contrato
+.\04_montar_dim_obras.ps1           # areas e sanidade de R$/m2
+.\10_importar_mao_de_obra.ps1       # contratos (laranja) + pago do Diogo + "vale o pago"
+.\05_ratear_e_consolidar.ps1        # rateio, resumo por obra, benchmark
+.\11_benchmark_mao_de_obra.ps1      # MDO por m2 + grau de confianca
+.\08_analisar_banheiros.ps1         # areas molhadas
+.\06_gerar_planilha.ps1             # BASE_DG.xlsx
+.\09_gerar_resumo_raiz.ps1          # RESUMO na raiz
+.\12_extrair_precos_unitarios.ps1   # precos por item
+.\13_gerar_base_cliente.ps1         # CSVs do cliente
+.\14_montar_planilha_cliente.ps1    # planilha da Mare Capital
 ```
 
-Os scripts são idempotentes: rodar de novo regenera tudo a partir das planilhas de origem, que
-nunca são alteradas — são abertas somente em modo leitura.
+Idempotentes: rodar de novo regenera tudo a partir das origens, abertas só em leitura. Não rodar em
+paralelo com o gerador do FxF — os dois disputam o Excel por COM.
 
 ---
 
 ## Rastreabilidade
 
-Todo lançamento carrega `origem_arquivo`, `origem_aba` e `origem_linha`: de qualquer número num
-gráfico se chega à célula exata da planilha que o originou. O campo `nf_arquivo` aponta a foto da
-nota fiscal correspondente — as notas são nomeadas pelo número do item do lançamento
-(item 100 → `Notas Fiscais\Numeradas\100.jpg`); a grande maioria dos lançamentos tem a nota ligada.
+Todo lançamento carrega `origem_arquivo`, `origem_aba`, `origem_linha` e `fonte_pagamento` (GM ou
+DIOGO): de qualquer número se chega à célula exata que o originou. `nf_arquivo` aponta a foto da nota
+fiscal (as notas são nomeadas pelo número do item do lançamento).
 
 ---
 
 ## Grau de confiança
 
-**Financeiro: exato.** A soma dos lançamentos bate com a célula K4 de cada planilha nas 9 obras,
-diferença zero. O rateio fecha com o lançado (diferença total de R$ 0,09, arredondamento).
+**Financeiro: exato.** A soma da aba LANÇAMENTO bate com a célula K4 nas 9 obras, diferença zero. Para
+as obras com planilha do Diogo, `alocado + pagamentos de contrato = lançado GM + Diogo` e o custo até a
+data bate centavo a centavo com a aba 1 do FxF R08. O rateio fecha com o lançado (arredondamento de centavos).
 
-**Classificação: 79,6% aferida.** 588 linhas vêm da classificação já conferida no Cronograma Físico
-x Financeiro. O restante foi classificado por regras de palavra-chave, e essas regras foram testadas
-contra as 550 linhas que o FxF já havia classificado: acertaram 79,6%. Fora do FxF, portanto, cerca
-de 1 em cada 6 classificações pode precisar de ajuste. As divergências estão em
-`03_Pendencias\revisar_divergencia_regra.csv` e servem para melhorar
-`99_Scripts\dicionario_classificacao.csv`, que é um CSV editável.
+**Classificação.** Onde o FxF já classificou, ele prevalece (927 alocações, 4 obras, inclusive os 96 itens
+do Diogo). O restante vem de regras de palavra-chave (`99_Scripts\dicionario_classificacao.csv`),
+aferidas contra o gabarito do FxF: 588 de 776 (75,8%). Divergências em
+`03_Pendencias\revisar_divergencia_regra.csv`. **Não classificado: 0,8% do valor** (147 lançamentos),
+em `03_Pendencias\revisar_nao_identificado.csv` — concentrado em PRU104 (5,3%) e VIS401 (5,1%), obras
+concluídas que não melhoram sozinhas.
 
-**Não classificado: 1,5% do valor**, 147 lançamentos, listados em
-`03_Pendencias\revisar_nao_identificado.csv`.
-
-**Áreas: as 9 preenchidas.** Vêm das ARTs do CREA, dos cronogramas, dos quadros de carga e das
-plantas de projeto.
-
-Critério de desempate, definido em 20/09/2026: **vale a área de projeto**; não havendo área de
-projeto confiável, adota-se a **média das áreas encontradas**. As divergências são pequenas e não
-deslocam os indicadores, e com mais obras na base o efeito tende a zero. O campo `criterio_area`
-registra como cada número foi obtido:
+**Áreas: as 9 preenchidas**, das ARTs do CREA, cronogramas, quadros de carga e plantas. Critério
+(20/09/2026): vale a área de projeto; não havendo, a média das fontes. `criterio_area` registra cada caso.
 
 | Obra | Fontes | Adotado | Critério |
 |---|---|---|---|
-| PRU103 | ART 100 m²; planta cotada `DG_AP_R00_CONSTRUIR` | 100 m² | PROJETO |
+| PRU103 | planta geminada do 104 (ART trazia 100 m² — descartado em 07/10/2026) | 55 m² | GEMINADA_104 |
 | PRU104 | ART: campo 50 m², observações 60 m² | 55 m² | média das fontes |
 | VIS803 | ART 42 m²; quadro de cargas 45 m² | 43,5 m² | média das fontes |
 
-As outras seis têm fontes concordantes.
+---
 
-### Indicadores de R$/m² — 5 obras concluídas
+## As 18 etapas (desde 04/11/2026)
 
-Média **R$ 1.744,68/m²** · mediana **R$ 1.788,98** · mínimo 940,91 (PRU103) · máximo 2.463,44
-(VIS803) · desvio padrão 542,15. Ponderado por área (307,5 m² no total): **R$ 1.599,88/m²**.
-
-O PRU103 puxa a média para baixo por ser a maior obra da série (100 m²) com custo total parecido
-com o das demais: o desvio é de porte e escopo, não de erro de área — a planta cotada confirma a
-metragem. Lembrando que tudo isso é **sem mão de obra própria**.
+A base segue a numeração do cronograma (FxF R07/R08): `5. Ar Condicionado` é etapa própria (aparelho,
+infra frigorígena, gás e instalador) e tudo abaixo subiu um número — Hidráulica é 6, Impermeabilização 8,
+Revestimentos 10, Esquadrias (vidros) 12, Pintura 13, Portas 14, Iluminação 15, Marcenaria 16, Última
+demão 17, Limpeza 18. A lista única está em `99_Scripts\_servicos.ps1`; nenhum script escreve nome de
+etapa à mão.
 
 ---
 
-## Correções feitas na origem
+## Mão de obra
 
-O dado bruto nunca é sobrescrito: fica em `data_bruta_origem`, a correção vai em `data`, e
-`data_inferida = SIM` sinaliza a intervenção.
+Fonte: as células **laranja** da aba `QUADRO FECHAMENTOS` das obras em andamento — 13 contratos. São
+valores **fechados**; onde a planilha do Diogo mostra pago acima do quadro, **vale o pago** (desvio anotado).
 
-| Lançamento | Origem trazia | Adotado | Por quê |
-|---|---|---|---|
-| PRU103-0045 | texto `2408/2025` | 24/08/2025 | vizinhas: 22/08 e 27/08/2025 |
-| VIS401-0049 | texto `15/072025` | 15/07/2025 | vizinhas: ambas 15/07/2025 |
-| RAI601-0026 | `10489.29` na célula de data | 17/06/2026 | a célula recebeu o próprio valor; vizinhas 16/06 e 18/06 |
-| RAI601-0120 (2 linhas) | item 120 repetido | ids separados por linha | numeração repetida na origem; nota fiscal não ligada, por ambiguidade |
+| Obra | Bruno (civil) | Ivan (pintura) | Tiago (revest./portas) | Outros | Total | Área | MDO R$/m² |
+|---|---|---|---|---|---|---|---|
+| Gustavo Sampaio 403 | 123.800 | 15.000 | 9.750 | — | 148.550 | 63 m² | 2.357,94 |
+| Prudente 614 | 93.000 | 15.000 | 13.000 | — | 121.000 | 80 m² | 1.512,50 |
+| Rainha 601 | 173.000 | 20.000 | 24.000 | Ronaldo AC 3.897,11 | 220.897,11 | 187 m² | 1.181,27 |
+| Visconde 452 | 96.000 | 15.000 | **12.250** (quadro: 6.000) | — | 123.250 | 50 m² | 2.465,00 |
+
+Ponderado por área (380 m²): **R$ 1.614,99/m²**. Pago: R$ 76.710 pela aba LANÇAMENTO (equipe do Bruno,
+Leme) + R$ 2.897,11 (Ronaldo) + R$ 380.421,62 pelo Diogo.
+
+Cada contrato é distribuído entre os serviços do seu escopo proporcionalmente ao material da obra
+(critério de 29/09/2026); `benchmark_mao_de_obra.csv` diz quanto confiar em cada serviço (CV entre obras;
+serviço com uma obra só sai PROVISORIO). ADM diluída nas disciplinas; marcenaria e esquadrias de vidro
+ficam fora dos contratos (MDO embutida no fornecedor).
+
+### Dupla contagem, os dois casos
+
+- **Gustavo Sampaio**: os pagamentos semanais à equipe do Bruno já lançados (R$ 76.710) são parcelas do
+  contrato civil. `total_com_mdo = lançado − MDO já paga no lançado + MDO contratada`.
+- **Planilha do Diogo**: os pagamentos a Bruno/Ivan/Tiago **não estão** na aba LANÇAMENTO, então não há
+  o que descontar — entram só como pago do contrato (`valor_pago_diogo`).
 
 ---
 
 ## Armadilhas conhecidas desta base
 
-**`QUADRO FECHAMENTOS` não é fonte de custo.** Essa aba espelha as parcelas de contratos
-(ar-condicionado, gás, granito, vidro, esquadrias) que **já estão lançados** na aba LANÇAMENTO.
-Verificado na VIS401: os R$ 11.030 de esquadrias do Julio aparecem nas linhas 161 e 196 da
-LANÇAMENTO. Está extraída em `01_Extracao_Bruta\quadro_fechamentos.csv` apenas para conferência,
-marcada como `ESPELHO_NAO_SOMAR`. Somá-la dobraria o custo desses itens.
-
-**A coluna MAT/MDO da planilha de origem não é confiável.** Só 2 das 9 obras a preenchem. Ela está
-preservada como `tipo_planilha`, mas a classificação da base não depende dela.
-
-**Ferramenta não é material.** "Raspador de gesso acartonado" é ferramenta, não gesso;
-"desbastador de porcelanato" é ferramenta, não revestimento. As regras tratam isso com prioridade
-acima das disciplinas.
-
-**Os arquivos do Cronograma Físico x Financeiro ganham sufixo de revisão** ("FxF - Gustavo Sampaio
-403 - R01.xlsx"). O script 02 procura por padrão de nome e usa sempre a revisão mais recente — se
-procurasse pelo nome exato, a obra sairia da importação silenciosamente na próxima revisão, que foi
-exatamente o que aconteceu durante a construção desta base.
-
----
-
-## Mão de obra (incluída em 29/09/2026)
-
-Fonte: as células **laranja** da aba `QUADRO FECHAMENTOS` das obras em andamento — doze contratos,
-três em cada uma das quatro obras. São valores **fechados**.
-
-| Obra | Bruno (civil) | Ivan (pintura) | Tiago (revest./portas) | Total | Área | MDO R$/m² |
-|---|---|---|---|---|---|---|
-| Rainha 601 | 173.000 | 20.000 | 24.000 | 217.000 | 187 m² | 1.160,43 |
-| Prudente 614 | 93.000 | 15.000 | 13.000 | 121.000 | 80 m² | 1.512,50 |
-| Visconde 452 | 96.000 | 15.000 | 6.000 | 117.000 | 50 m² | 2.340,00 |
-| Gustavo Sampaio 403 | 123.800 | 15.000 | 9.750 | 148.550 | 63 m² | 2.357,94 |
-
-Média **R$ 1.842,72/m²** · ponderado por área (380 m²) **R$ 1.588,29/m²**.
-
-### Gustavo Sampaio: o caso da dupla contagem
-
-É a única obra que tem contrato fechado **e** mão de obra de equipe já paga e lançada: R$ 53.770 em
-11 pagamentos semanais ao Bruno e sua equipe, contra um contrato civil de R$ 123.800 do mesmo
-Bruno, mesmo escopo. O "Total pago" do contrato está zerado na planilha.
-
-Critério definido em 29/09/2026: **esses pagamentos são parcelas do contrato, não custo adicional**.
-Pago efetivo R$ 53.770, saldo R$ 70.030. Ao consolidar, o script desconta o que já foi pago antes de
-somar o contratado:
-
-`total_com_mdo = lançado − MDO de equipe já paga + MDO contratada`
-
-Para a Gustavo Sampaio: 146.544,31 − 53.770 + 148.550 = **R$ 241.324,31** (R$ 3.830,54/m², com a
-obra ainda em andamento). Sem esse desconto, a mão de obra do Bruno entraria duas vezes.
-
-**Detalhe técnico que importa:** essa MDO é reconhecida pela **descrição do lançamento**, não pelo
-campo `servico`. Onde o FxF já havia classificado, ele prevalece e diluiu esses pagamentos nas
-disciplinas — a linha "MAO DE OBRA (equipe)" nem chega a existir nessa obra.
-
-A aba "MDO Equipe – Média Semanal" criada na Gustavo Sampaio (R$ 4.888/semana em 11 semanas) fica
-**fora da base por enquanto**, como conferência do Guilherme.
-
-### Como cada contrato foi distribuído entre os serviços
-
-Cada contrato cobre várias disciplinas. A distribuição é **proporcional ao material** de cada
-disciplina na própria obra.
-
-Onde a disciplina ainda não tinha compra (a Prudente-614 não tem material de pintura, portas nem
-granitos), o material esperado foi estimado pelo **peso típico daquela disciplina nas 5 obras
-concluídas**, trazido para a escala da obra. A coluna `material_estimado` marca essas linhas.
-
-Decisões de escopo:
-- **Emboço, impermeabilização e iluminação** entram no contrato do Bruno, por serem serviço
-  civil/elétrico, ainda que não citados na descrição.
-- **ADM de obra** é diluída nas disciplinas técnicas, sem linha própria — por isso INDIRETO não
-  participa da base de rateio.
-- **Esquadrias de vidro/alumínio e marcenaria** ficam de fora: a mão de obra já está no preço do
-  fornecedor.
-
-### Quanto confiar em cada número
-
-O **total por obra é sólido** — vem de contrato fechado e não depende de rateio nenhum.
-
-O **valor por serviço ainda oscila**, porque as três obras estão em fases diferentes e o rateio
-segue o material comprado até agora. `benchmark_mao_de_obra.csv` traz o coeficiente de variação
-entre as obras e classifica cada serviço:
-
-| Confiança | CV | Serviços |
-|---|---|---|
-| **Usável** | até 35% | Granitos-Bancadas (11%), Portas (18%), Revestimentos (32%), Alvenaria (33%) |
-| **Provisório** | 35–60% | Pintura (39%), Demolição (48%), Elétrica (59%) |
-| **Instável** | acima de 60% | Impermeabilização (68%), Emboços (70%), Gesso (78%), Hidráulica (79%), Granitos-Soleiras (82%), Iluminação (90%) |
-
-Use só os **usáveis** para orçar. Os demais se firmam quando as obras fecharem e o material estiver
-completo — aí basta rodar os scripts 10 e 11 de novo.
-
-Atenção ao incluir obra nova: ao entrar a Gustavo Sampaio, a **Elétrica caiu de usável (16%) para
-provisório (59%)**. Mais obra nem sempre estabiliza o indicador — reconferir a tabela a cada inclusão.
+**`QUADRO FECHAMENTOS` não é fonte de custo** (espelha parcelas já lançadas; só as células laranja são
+contratos). **A coluna MAT/MDO da origem não é confiável.** **Ferramenta não é material.** **Os FxF ganham
+sufixo de revisão** — o script 02 busca por padrão e usa a mais recente. **A planilha do Diogo tem nome em
+Unicode decomposto** — resolver por listagem, nunca por literal. As armadilhas de PowerShell/COM estão
+na memória do assistente e nos cabeçalhos dos scripts.
