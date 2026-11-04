@@ -87,6 +87,12 @@ desktop.ini
 02 - DG Revy/Busca por Imóveis - Compra/_trabalho/area/overpass/
 02 - DG Revy/Busca por Imóveis - Compra/_trabalho/area/render/
 
+# ---- 9. Físico x Financeiro DG Revy (04/11/2026): gerador e tabelas de classificação ----
+# As .tsv têm só número da linha de origem + código da etapa (sem valores, descrições ou nomes).
+# As planilhas (cronogramas, controle financeiro, FxF gerados) continuam fora pelo *.xlsx.
+!02 - DG Revy/Cronograma/_apoio/*.ps1
+!02 - DG Revy/Cronograma/_apoio/classificacao_*.tsv
+
 # ---- 7. Mods do Claude Code (08/10/2026): código-fonte dos mods, sem dados de cliente ----
 # Os .wav ficam fora (mídia); são regenerados por sons/gerar-sons.ps1.
 !Planejamento WorkFlow Guilherme/Mods/**/*.ts
