@@ -102,7 +102,7 @@ $N_AC     = 5           # etapa Ar Condicionado
 
 # Revisao do PROPRIO Fisico x Financeiro, nao do cronograma: o Guilherme numera
 # as emissoes do entregavel. Subir de numero a cada leva nova (decisao 29/09/2026).
-$REV_FXF = 'R08'
+$REV_FXF = 'R09'
 
 $cfg    = $CONFIG[$Obra]
 $rv     = $cfg.Rev            # rotulo da revisao do cronograma nos textos
@@ -113,7 +113,7 @@ $fFin   = $cfg.Fin
 $rev    = " - $REV_FXF"
 $saida  = Join-Path $dest "$($cfg.Saida)$rev.xlsx"
 
-$HOJE  = [datetime]"2026-11-01"
+$HOJE  = [datetime]"2026-11-14"
 $EPOCH = [datetime]"1899-12-30"
 
 $COR_PREV = 15849134   # #AED6F1 - previsto
