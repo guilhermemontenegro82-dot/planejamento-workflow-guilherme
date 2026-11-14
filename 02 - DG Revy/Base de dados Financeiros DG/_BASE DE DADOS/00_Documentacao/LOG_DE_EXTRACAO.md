@@ -1,6 +1,6 @@
 ﻿# Log de Extracao - Fase 1
 
-Execucao: 14/11/2026 14:19
+Execucao: 14/11/2026 15:14
 
 | Obra | Status | Lanc. | Soma | K4 | Dif. | Confere | Inicio | Fim | NFs |
 |---|---|---|---|---|---|---|---|---|---|
