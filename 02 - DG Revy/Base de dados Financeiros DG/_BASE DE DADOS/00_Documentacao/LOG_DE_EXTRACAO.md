@@ -1,6 +1,6 @@
 ﻿# Log de Extracao - Fase 1
 
-Execucao: 14/11/2026 15:14
+Execucao: 11/12/2026 22:17
 
 | Obra | Status | Lanc. | Soma | K4 | Dif. | Confere | Inicio | Fim | NFs |
 |---|---|---|---|---|---|---|---|---|---|
@@ -11,11 +11,12 @@ Execucao: 14/11/2026 15:14
 | VIS401 | CONCLUIDA | 190 | 98.394,08 | 98.394,08 | 0 | OK | 09/06/2025 | 15/09/2025 | 177 |
 | GUS403 | ANDAMENTO | 216 | 219.927,22 | 219.927,22 | 0 | OK | 22/05/2026 | 11/11/2026 | 215 |
 | PRU614 | ANDAMENTO | 111 | 87.695,34 | 87.695,34 | 0 | OK | 06/07/2026 | 12/11/2026 | 111 |
-| RAI601 | ANDAMENTO | 323 | 235.679,74 | 235.679,74 | 0 | OK | 01/06/2026 | 13/11/2026 | 322 |
-| VIS509 | ANDAMENTO | 166 | 92.482,16 | 92.482,16 | 0 | OK | 06/07/2026 | 12/11/2026 | 165 |
+| RAI601 | CONCLUIDA | 323 | 235.679,74 | 235.679,74 | 0 | OK | 01/06/2026 | 13/11/2026 | 322 |
+| VIS509 | CONCLUIDA | 177 | 94.518,70 | 94.518,70 | 0 | OK | 06/07/2026 | 23/11/2026 | 176 |
+| NAS101 | ANDAMENTO | 26 | 14.379,57 | 14.379,57 | 0 | OK | 04/11/2026 | 04/12/2026 | 26 |
 
-**Total de lancamentos extraidos:** 1727
-**Total geral:** R$ 1.127.746,23
+**Total de lancamentos extraidos:** 1764
+**Total geral:** R$ 1.144.162,34
 
-QUADRO FECHAMENTOS extraido para conferencia apenas (178 linhas).
+QUADRO FECHAMENTOS extraido para conferencia apenas (190 linhas).
 Esses valores JA constam na aba LANCAMENTO - nao somar.
